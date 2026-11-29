@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aduu's AFSB Interview Coach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday-serious: a training tool a candidate opens every day; calm, precise, encouraging
+   IDEA a pilot's kneeboard and cockpit instrument: the question is clipped to a kneeboard card, the timer is a dial
+   PICTURE the large kneeboard card with the current question beside a cockpit-style countdown dial
+   COLOUR IAF ensign sky blue band, ink navy-black, roundel saffron for what matters, roundel green for done
+   TYPE Barlow Condensed for titles, questions and dial digits; Barlow for text
+   LAYOUT laptop: band with title and progress, tab row, then card left and dial right; phone: title, card, dial, controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1724);--ink:light-dark(#0b2238,#e8f1f9);--sky:light-dark(#a7d3f2,#12324f);--sky2:light-dark(#e3f2fd,#0f2740);--line:light-dark(#c6dbeb,#27445f);--mute:light-dark(#4a6176,#a3b9cc);--card:light-dark(#ffffff,#0f2236);--saf:#f47a12;--saf2:light-dark(#fff1e4,#3a2412);--grn:light-dark(#10813a,#53c983);--grn2:light-dark(#e4f6ea,#123524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(16px,4vw)}
+.band{background:var(--sky);padding:22px 0 18px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 28px;align-items:end}
+h1{font:700 clamp(32px,5vw,46px)/1.05 "Barlow Condensed",sans-serif;letter-spacing:-.01em;margin:0 0 6px;text-wrap:balance}
+.lede{margin:0;max-width:56ch}
+.figs{display:flex;gap:18px;flex-wrap:wrap}
+.fig1 b{display:block;font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.fig1 span{font-size:13px;color:var(--ink);opacity:.8;white-space:nowrap}
+.fig1.hot b{color:light-dark(#b44c00,#ffb46b)}
+.tabs{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.tabs a{flex:none;display:block;padding:14px 14px 12px;color:var(--mute);text-decoration:none;font:600 17px "Barlow Condensed",sans-serif;letter-spacing:.01em;border-bottom:3px solid transparent}
+.tabs a[aria-current=page]{color:var(--ink);border-color:var(--saf)}
+main{padding:22px 0 60px}
+section[hidden]{display:none}
+h2{font:700 28px/1.1 "Barlow Condensed",sans-serif;margin:0 0 6px}
+h3{font:700 20px/1.15 "Barlow Condensed",sans-serif;margin:0 0 6px}
+p.note{color:var(--mute);margin:0 0 14px;max-width:70ch}
+button,select,input,textarea{font:inherit;color:inherit}
+.btn{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 16px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--mute)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.saf{background:var(--saf);border-color:var(--saf);color:#1d0f02}
+.btn[hidden]{display:none}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,.tabs a:focus-visible,.seg button:focus-visible{outline:3px solid var(--saf);outline-offset:2px}
+select,input[type=text],input[type=number],textarea{border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:8px 12px;font-size:16px;width:100%}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+label{font-weight:600;font-size:14px;display:block;margin:0 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap;margin-bottom:16px}
+.seg button{appearance:none;border:0;background:none;border-radius:9px;min-height:40px;padding:0 14px;font-weight:600;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 10px;border-radius:20px;background:var(--sky2);color:var(--ink);white-space:nowrap}
+.chip.saf{background:var(--saf2)}
+.cockpit{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.knee{position:relative;background:var(--card);border:2px solid var(--ink);border-radius:16px;padding:34px 24px 20px;min-height:300px;display:flex;flex-direction:column;gap:14px}
+.knee:before{content:"";position:absolute;top:-10px;left:50%;width:120px;height:20px;margin-left:-60px;background:var(--ink);border-radius:6px}
+.knee .q{font:600 clamp(25px,3.4vw,34px)/1.15 "Barlow Condensed",sans-serif;margin:0;text-wrap:pretty}
+.knee ol.rf{margin:0;padding-left:1.4em;font:600 21px/1.3 "Barlow Condensed",sans-serif}
+.knee ol.rf li{margin:2px 0}
+.knee .meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center}
+.knee .act{margin-top:auto}
+details.look{border-top:1px dashed var(--line);padding-top:10px}
+details.look summary{cursor:pointer;font-weight:600;min-height:32px}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+.side{display:flex;flex-direction:column;gap:12px}
+.dialbox{position:relative;width:100%;aspect-ratio:1/1;max-width:300px;margin:0 auto}
+.dialbox svg{position:absolute;inset:0;width:100%;height:100%}
+.fb{white-space:pre-wrap;background:var(--sky2);border-radius:12px;padding:14px 16px;font-size:15.5px}
+.fb[hidden]{display:none}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.rfcheck label{display:flex;gap:10px;align-items:center;font-weight:500;font-size:16px;min-height:40px;margin:0}
+.rfcheck input{width:20px;height:20px}
+.score{font:700 44px/1 "Barlow Condensed",sans-serif}
+.bankbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.1fr);gap:10px;margin-bottom:12px}
+.meter{height:10px;border-radius:6px;background:var(--sky2);overflow:hidden;display:flex}
+.meter i{display:block;height:100%}
+.qlist{list-style:none;margin:0;padding:0}
+.qlist>li{border-bottom:1px solid var(--line);padding:12px 0}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+.qrow .qt{font-weight:600;font-size:17px;cursor:pointer;background:none;border:0;padding:0;text-align:left}
+.st{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden}
+.st button{appearance:none;border:0;background:none;min-height:36px;padding:0 10px;font-size:13px;font-weight:600;cursor:pointer;color:var(--mute)}
+.st button.on0{background:var(--sky2);color:var(--ink)}.st button.on1{background:var(--saf2);color:var(--ink)}.st button.on2{background:var(--grn2);color:var(--grn)}
+.qmore{margin-top:8px;display:grid;gap:8px}
+.qmore[hidden]{display:none}
+.piq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.form .full{grid-column:1/-1}
+.gen{list-style:none;padding:0;margin:0;counter-reset:g}
+.gen li{counter-increment:g;padding:10px 0 10px 40px;position:relative;border-bottom:1px solid var(--line)}
+.gen li:before{content:counter(g);position:absolute;left:0;top:10px;width:28px;height:28px;border-radius:50%;background:var(--saf2);display:grid;place-items:center;font:700 15px "Barlow Condensed",sans-serif}
+.sticky{position:sticky;top:64px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.facts .panel h3{margin-bottom:8px}
+@media(min-width:900px){.facts .wide{grid-column:span 2}}
+.facts dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+.facts dt{color:var(--mute);white-space:nowrap}
+.facts dd{margin:0}
+.ladder{list-style:none;margin:0;padding:0;font-size:15px}
+.ladder li{padding:4px 0 4px 12px;border-left:3px solid var(--sky)}
+.ladder li:first-child{border-color:var(--saf);font-weight:600}
+.asof{font-size:13px;color:var(--mute)}
+.quiz .opt{display:block;width:100%;text-align:left;margin:6px 0;min-height:48px}
+.opt.right{border-color:var(--grn);background:var(--grn2)}.opt.wrong{border-color:var(--saf);background:var(--saf2)}
+.olqs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:8px 0 22px}
+.olqs .panel b{font:700 19px "Barlow Condensed",sans-serif;display:block}
+.olqs .panel p{margin:4px 0;font-size:15px}
+.olqs .how{color:var(--mute)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.dl{list-style:none;padding:0;margin:0}
+.dl li{padding:8px 0 8px 30px;position:relative;border-bottom:1px solid var(--line)}
+.dl li:before{position:absolute;left:0;top:7px;font-weight:700;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:14px}
+.dl li.y:before{content:"✓";background:var(--grn2);color:var(--grn)}.dl li.n:before{content:"✕";background:var(--saf2);color:#c45a00}
+.days{list-style:none;padding:0;margin:0}
+.days li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.days b{font:700 18px "Barlow Condensed",sans-serif;white-space:nowrap}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15.5px;padding:7px 0;margin:0;border-bottom:1px solid var(--line)}
+.checks input{width:20px;height:20px;margin-top:2px;flex:none}
+.hist{list-style:none;padding:0;margin:8px 0 0;font-size:15px}
+.hist li{padding:8px 0;border-bottom:1px solid var(--line)}
+.rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.rate input{width:100%}
+.src a,.note a{color:inherit}
+.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
+.todayhead{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 24px;flex-wrap:wrap;margin-bottom:16px}
+.todayhead h2{margin:0}
+.streak{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.streak b{font:700 30px/1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.streak small{display:block;font-size:13px;color:var(--mute)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:15px;height:15px;border-radius:4px;background:var(--sky2);border:1px solid var(--line)}
+.dots i.on{background:var(--grn);border-color:var(--grn)}
+.dots i.part{background:var(--saf2);border-color:var(--saf)}
+.dots i.now{outline:2px solid var(--saf);outline-offset:1px}
+.tgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:18px;align-items:start;margin-bottom:22px}
+.rlist{list-style:none;margin:10px 0 0;padding:0}
+.rlist li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.rlist input{width:22px;height:22px;margin:0}
+.rlist b{display:block;font-weight:600}
+.rlist span{font-size:14px;color:var(--mute)}
+.rlist li.done b{color:var(--grn)}
+.qod .q{font:600 clamp(23px,3vw,30px)/1.18 "Barlow Condensed",sans-serif;margin:10px 0 6px;text-wrap:pretty}
+details.ex{margin-top:10px}
+details.ex summary{cursor:pointer;font-weight:600;min-height:36px;display:flex;align-items:center}
+details.ex blockquote{margin:6px 0 0;padding:12px 16px;border-left:4px solid var(--saf);background:var(--saf2);border-radius:0 12px 12px 0;font-size:16px}
+.exnote{font-size:13px;color:var(--mute);margin:6px 0 0}
+.news{list-style:none;margin:0;padding:0}
+.news>li{padding:12px 0;border-bottom:1px solid var(--line)}
+.news h4{font:600 20px/1.22 "Barlow Condensed",sans-serif;margin:6px 0 4px;text-wrap:pretty}
+.news p{margin:4px 0}
+.news details summary{cursor:pointer;font-weight:600;font-size:15px;min-height:34px;display:flex;align-items:center}
+.news .src{font-size:14px}
+.edhead{font:700 21px "Barlow Condensed",sans-serif;margin:22px 0 0;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.edhead span{font:500 14px Barlow,sans-serif;color:var(--mute);margin-left:8px}
+.newsbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-bottom:6px}
+.ca{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+.topics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:10px}
+.topics .panel ul{margin:4px 0 10px;padding-left:18px;font-size:15px}
+.topics .panel h4{margin:8px 0 2px;font-size:14px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.topics .bal{background:var(--sky2);border-radius:10px;padding:8px 12px;font-size:15px;margin:0}
+.olqd b{font:700 22px "Barlow Condensed",sans-serif}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9}
+.toast[hidden]{display:none}
+@media(max-width:860px){.cockpit,.piq,.two,.tgrid,.ca{grid-template-columns:minmax(0,1fr)}.bankbar{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bankbar #bq{grid-column:1/-1}.sticky{position:static}.dialbox{max-width:240px}}
+@media(max-width:600px){.qrow{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}.bankbar,.form,.newsbar{grid-template-columns:minmax(0,1fr)}.bankbar #bq{grid-column:auto}.knee{padding:30px 16px 16px}.days li{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="wrap top">
+    <div>
+      <h1>Aduu’s AFSB interview coach</h1>
+      <p class="lede">Fifteen minutes a day: the news, a quiz, one question with an example answer, rapid fire. Then full mock interviews the way the Interviewing Officer runs them.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</div>
+<nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs">
+  <a href="#today">Today</a><a href="#mock">Mock interview</a><a href="#bank">Questions</a><a href="#news">Current affairs</a><a href="#piq">My PIQ</a><a href="#facts">IAF facts</a><a href="#olq">OLQs & interview day</a>
+</div></nav>
+
+<main class="wrap">
+<!-- ============ TODAY ============ -->
+<section id="v-today">
+  <div class="todayhead">
+    <div><h2 id="tDate">Today</h2><p class="asof" id="tEd" style="margin:2px 0 0"></p></div>
+    <div class="streak"><div><b id="stN">0 days</b><small id="stBest">Finish 3 of the 5 tasks to keep your streak</small></div><div class="dots" id="dots" aria-label="Last 14 days"></div></div>
+  </div>
+  <div class="tgrid">
+    <div class="panel">
+      <h3>Today’s 15 minutes</h3>
+      <div class="meter" id="rMeter" aria-hidden="true"></div>
+      <ul class="rlist" id="rlist"></ul>
+    </div>
+    <div style="display:grid;gap:18px">
+    <div class="panel qod" id="qodBox">
+      <div class="row" style="justify-content:space-between"><span class="chip saf">Question of the day</span><span class="chip" id="qodCat"></span></div>
+      <p class="q" id="qodQ"></p>
+      <div class="tags" id="qodTags"></div>
+      <p style="margin:4px 0 10px" id="qodTip"></p>
+      <div class="row"><button class="btn" id="qodSay">Hear it</button><button class="btn saf" id="qodTry">Answer it with the timer</button></div>
+      <details class="ex" id="qodEx"><summary>Show the example answer</summary><blockquote id="qodA"></blockquote><p class="exnote">A sample candidate’s answer (Neha, 22, B.Sc. Physics, NCC Air Wing). Copy the shape, never the words: your answer must be your own true story.</p></details>
+    </div>
+    <div class="panel olqd" id="olqDay"></div>
+    </div>
+  </div>
+  <div class="two">
+    <div id="tNewsBox"><h3 id="tNewsH">Today’s news</h3><ul class="news" id="tNews"></ul>
+      <div class="row" style="margin-top:12px"><button class="btn pri" id="newsDone">I’ve read today’s news</button><a class="btn" href="#news" style="display:inline-flex;align-items:center;text-decoration:none;color:inherit">All current affairs</a></div></div>
+    <div class="panel quiz" id="dQuiz"></div>
+  </div>
+</section>
+
+<!-- ============ CURRENT AFFAIRS ============ -->
+<section id="v-news" hidden>
+  <h2>Current affairs</h2>
+  <p class="note">A new edition is added every morning, and the last 30 days are kept here. For each story: what happened, why it matters, and what the officer may ask. Always say where you read it.</p>
+  <div class="ca">
+    <div>
+      <div class="newsbar">
+        <input type="text" id="nq" placeholder="Search the news" aria-label="Search the news">
+        <select id="nc" aria-label="Category"></select>
+        <select id="nd" aria-label="Edition"></select>
+      </div>
+      <span class="asof" id="nCount"></span>
+      <div id="nList"></div>
+    </div>
+    <div class="sticky" style="display:grid;gap:16px">
+      <div class="panel quiz" id="aQuiz"></div>
+      <div class="panel facts"><h3>Who’s who</h3><dl id="who"></dl><p class="asof" style="margin:8px 0 0">For the Air Force and the CDS, see the IAF facts tab.</p></div>
+    </div>
+  </div>
+  <h2 style="margin-top:34px">Big topics the officer raises</h2>
+  <p class="note">Know the facts and both sides, then give a calm, balanced view of your own. These notes are a starting point, not opinions to copy.</p>
+  <div class="topics" id="topics"></div>
+</section>
+
+<!-- ============ MOCK ============ -->
+<section id="v-mock" hidden>
+  <div class="seg" role="group" aria-label="Practice mode">
+    <button data-mode="one" aria-pressed="true">One question</button><button data-mode="rf" aria-pressed="false">Rapid fire</button><button data-mode="full" aria-pressed="false">Full mock interview</button>
+  </div>
+
+  <div id="m-one" class="cockpit">
+    <div class="knee">
+      <div class="meta"><span class="chip" id="oneCat"></span>
+        <select id="oneFilter" aria-label="Topic" style="width:auto;min-width:190px"></select></div>
+      <p class="q" id="oneQ"></p>
+      <details class="look"><summary>What the officer is looking for</summary><div class="tags" id="oneTags"></div><p id="oneTip" style="margin:4px 0 0"></p></details>
+      <details class="ex" id="oneEx" hidden><summary>Example answer (look after you answer)</summary><blockquote id="oneA"></blockquote><p class="exnote">A sample candidate’s answer. Copy the shape, not the words.</p></details>
+      <div class="row act"><button class="btn" id="oneSpeak">Hear it</button><button class="btn pri" id="oneNext">Next question</button></div>
+    </div>
+    <div class="side">
+      <div class="dialbox" id="dialbox"><svg id="dial" role="img" aria-label="Answer timer"></svg></div>
+      <div class="row" style="justify-content:center">
+        <select id="dur" aria-label="Answer time" style="width:auto"><option value="60">1 min</option><option value="120" selected>2 min</option><option value="180">3 min</option></select>
+        <button class="btn saf" id="tStart">Start answering</button><button class="btn" id="tReset">Reset</button>
+      </div>
+      <div>
+        <label for="ans">Your answer: key points, or say it aloud</label>
+        <textarea id="ans" placeholder="Jot down the points you made. You can save them to this question’s notes."></textarea>
+      </div>
+      <div class="row"><button class="btn" id="mic" hidden>Speak my answer</button><button class="btn" id="saveAns">Save to my notes</button><button class="btn pri" id="fbBtn" hidden>Get feedback</button></div>
+      <div class="fb" id="fbOut" hidden aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="m-rf" class="cockpit" hidden>
+    <div class="knee">
+      <div class="meta"><span class="chip saf">Rapid fire</span><select id="rfSet" aria-label="Rapid fire set" style="width:auto;min-width:200px"></select></div>
+      <p class="q" id="rfTitle"></p>
+      <p style="margin:0">The officer asks all of these in one breath. Listen once, then answer them aloud <b>in the same order</b>. Don’t peek.</p>
+      <ol class="rf" id="rfList" hidden></ol>
+      <div class="row act"><button class="btn saf" id="rfPlay">Play rapid fire</button><button class="btn" id="rfShow">Show the questions</button></div>
+    </div>
+    <div class="side">
+      <div class="panel rfcheck" id="rfCheck">
+        <h3>After you answer, tick what you covered</h3>
+        <div id="rfBoxes"></div>
+        <label style="margin-top:6px;border-top:1px solid var(--line);padding-top:8px"><input type="checkbox" id="rfOrder"> I answered them in the same order</label>
+        <div class="row" style="margin-top:10px;align-items:flex-end;justify-content:space-between"><div><span class="score" id="rfScore">0/0</span><div class="asof" id="rfMsg">Tick as you check yourself.</div></div><button class="btn" id="rfAgain">Another set</button></div>
+      </div>
+      <p class="note">Tip: as the questions come, link each to a keyword on your fingers (school, marks, subjects, teacher…). Then walk through your fingers in order.</p>
+    </div>
+  </div>
+
+  <div id="m-full" hidden>
+    <div class="cockpit">
+      <div class="knee">
+        <div class="meta"><span class="chip" id="fullStep">Ready</span><span class="chip saf" id="fullClock">00:00</span></div>
+        <div id="fullBody"><p class="q">A complete interview: opening, rapid fire, education, interests, why the IAF, situations, IAF knowledge, current affairs and a closing question. About 20–30 minutes.</p></div>
+        <div class="row act"><button class="btn" id="fullSpeak" hidden>Hear it</button><button class="btn saf" id="fullGo">Start the interview</button></div>
+      </div>
+      <div class="side">
+        <div class="panel" id="fullRate" hidden>
+          <h3>Rate yourself honestly</h3>
+          <p class="note" style="margin-bottom:8px">1 = weak, 5 = strong. Think about what the officer saw, not what you meant.</p>
+          <div class="rate" id="rateBox"></div>
+          <label for="fullNote" style="margin-top:10px">One thing to improve next time</label>
+          <input type="text" id="fullNote" placeholder="e.g. Answer rapid fire in order">
+          <div class="row" style="margin-top:10px"><button class="btn pri" id="fullSave">Save this mock</button></div>
+        </div>
+        <div class="panel"><h3>Your mock interviews</h3><ul class="hist" id="hist"></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PIQ ============ -->
+<section id="v-piq" hidden>
+  <h2>My PIQ</h2>
+  <p class="note">The officer builds most questions from your Personal Information Questionnaire. Fill this exactly as you will on the real form. On the right you’ll see the questions it invites.</p>
+  <div class="piq">
+    <form class="form" id="piqForm" autocomplete="off"></form>
+    <div class="sticky panel">
+      <h3>Questions your PIQ invites</h3>
+      <ol class="gen" id="piqQs"></ol>
+      <div class="row" style="margin-top:12px"><button class="btn" id="piqRF">Practise these as rapid fire</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BANK ============ -->
+<section id="v-bank" hidden>
+  <h2>Questions</h2>
+  <p class="note">Every question has what the officer is checking and a tip; many have an example answer. “Asked at AFSB” holds questions candidates report being asked (paraphrased, from <a href="https://ssbcrackexams.com/afsb-interview-questions-that-i-faced/">one candidate’s account</a> and <a href="https://ssbcrackexams.com/frequently-asked-questions-afsb-personal-interview">a list of frequent questions</a>). Mark each one as you go and keep your own notes; they stay on this device.</p>
+  <div class="bankbar">
+    <input type="text" id="bq" placeholder="Search questions" aria-label="Search questions">
+    <select id="bc" aria-label="Topic"></select>
+    <select id="bs" aria-label="Status"><option value="">All statuses</option><option value="0">Not tried</option><option value="1">Practised</option><option value="2">Confident</option></select>
+    <select id="be" aria-label="Example answers"><option value="">All questions</option><option value="1">With examples</option></select>
+  </div>
+  <div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="asof" id="bankCount"></span><span class="asof" id="bankLegend"></span></div>
+  <div class="meter" id="bankMeter" aria-hidden="true"></div>
+  <ul class="qlist" id="qlist"></ul>
+  <div class="row" style="margin-top:16px"><button class="btn" id="copyAll">Copy all my notes</button></div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section id="v-facts" hidden>
+  <h2>Know your Air Force</h2>
+  <p class="note">Checked on 29 November 2026. Appointments change, so look again in the week of your AFSB.</p>
+  <div class="facts">
+    <div class="panel"><h3>Leadership now</h3><dl>
+      <dt>Chief of the Air Staff</dt><dd>Air Chief Marshal Ashutosh Dixit, 29th CAS, since 31 Oct 2026. Commissioned into the fighter stream on 6 Dec 1986; NDA alumnus.</dd>
+      <dt>Vice Chief</dt><dd>Air Marshal Inderpal Singh Walia, since 1 Nov 2026 (previously AOC-in-C, Eastern Air Command)</dd>
+      <dt>Previous CAS</dt><dd>ACM Amar Preet Singh (30 Sep 2024 – 31 Oct 2026)</dd>
+      <dt>CDS</dt><dd>Gen N.S. Raja Subramani, 3rd CDS, since 31 May 2026</dd>
+      <dt>Navy chief</dt><dd>Admiral Krishna Swaminathan, since 31 May 2026</dd>
+      <dt>Defence Minister</dt><dd>Rajnath Singh</dd>
+      <dt>Supreme Commander</dt><dd>The President of India</dd></dl></div>
+    <div class="panel"><h3>Basics</h3><dl>
+      <dt>Formed</dt><dd>8 October 1932 (Air Force Day: 8 October; the 94th was in 2026)</dd>
+      <dt>Motto</dt><dd>Nabhah Sparsham Deeptam, ‘Touch the sky with glory’, from the Bhagavad Gita</dd>
+      <dt>Headquarters</dt><dd>Vayu Bhawan, New Delhi</dd>
+      <dt>Academy</dt><dd>Air Force Academy, Dundigal (Hyderabad)</dd>
+      <dt>Only MIAF</dt><dd>Marshal of the IAF Arjan Singh (five-star)</dd>
+      <dt>Display teams</dt><dd>Surya Kiran (Hawk jets), Sarang (helicopters), Akash Ganga (skydivers)</dd></dl></div>
+    <div class="panel"><h3>Commands (7)</h3><dl>
+      <dt>Western</dt><dd>New Delhi</dd><dt>South Western</dt><dd>Gandhinagar</dd><dt>Central</dt><dd>Prayagraj</dd><dt>Eastern</dt><dd>Shillong</dd><dt>Southern</dt><dd>Thiruvananthapuram</dd><dt>Training</dt><dd>Bengaluru</dd><dt>Maintenance</dt><dd>Nagpur</dd></dl></div>
+    <div class="panel"><h3>Officer ranks</h3><ol class="ladder">
+      <li>Air Chief Marshal</li><li>Air Marshal</li><li>Air Vice Marshal</li><li>Air Commodore</li><li>Group Captain</li><li>Wing Commander</li><li>Squadron Leader</li><li>Flight Lieutenant</li><li>Flying Officer (on commissioning)</li></ol></div>
+    <div class="panel"><h3>The fleet</h3><dl>
+      <dt>Fighters</dt><dd>Su-30MKI (backbone), Rafale, Tejas, Mirage 2000, MiG-29, Jaguar</dd>
+      <dt>Retired</dt><dd>MiG-21, on 26 Sep 2025 at Chandigarh, after about 62 years (last unit: No. 23 Sqn, Panthers)</dd>
+      <dt>Transport</dt><dd>C-17, C-130J, C-295, Il-76, An-32</dd>
+      <dt>Helicopters</dt><dd>Apache, Chinook, Prachand (LCH), ALH Dhruv / Rudra, Mi-17</dd>
+      <dt>Trainers</dt><dd>PC-7 Mk II, Hawk, Kiran</dd>
+      <dt>Air defence</dt><dd>S-400, Akash, MRSAM; Akashteer control system</dd></dl></div>
+    <div class="panel"><h3>AFSB & AFCAT</h3><dl>
+      <dt>Boards</dt><dd>1 AFSB Dehradun, 2 Mysuru, 3 Gandhinagar, 4 Varanasi, 5 Guwahati</dd>
+      <dt>Stage 1</dt><dd>Officer Intelligence Rating test; Picture Perception & Discussion</dd>
+      <dt>Stage 2</dt><dd>Psychological tests, group tasks, personal interview; CPSS for Flying (once in a lifetime)</dd>
+      <dt>AFCAT 01/2027</dt><dd>Registration 12 Nov – 11 Dec 2026; exam 31 Jan 2027; course from Jan 2028; afcat.edcil.co.in</dd></dl></div>
+    <div class="panel wide"><h3>Issues the officer may ask about</h3><dl>
+      <dt>Squadrons</dt><dd>About 29 fighter squadrons against 42 sanctioned (Oct 2026). The IAF says it needs 36–40 new jets a year.</dd>
+      <dt>Tejas Mk1A</dt><dd>180 ordered; deliveries delayed. The new Chief said in Nov 2026 it joins the fleet this financial year; Mk2 rollout expected next year.</dd>
+      <dt>Op Sindoor</dt><dd>May 2025 precision strikes on terror infrastructure in Pakistan and PoK after the Pahalgam attack.</dd>
+      <dt>Budget</dt><dd>Defence allocation 2026–27: ₹7.85 lakh crore</dd>
+      <dt>Reform</dt><dd>Theatre commands and jointness, led by the CDS</dd></dl></div>
+    <div class="panel"><h3>Your timeline</h3><dl>
+      <dt>31 Jan 2027</dt><dd>AFCAT 01/2027 written exam</dd>
+      <dt>Feb–Mar 2027</dt><dd>Result (expected, not yet announced)</dd>
+      <dt>From Mar 2027</dt><dd>AFSB interviews (expected)</dd>
+      <dt>Jan 2028</dt><dd>Course starts at the Air Force Academy</dd>
+      <dt>Now</dt><dd>Fill the PIQ here, practise one rapid fire a day, one full mock a week</dd></dl></div>
+  </div>
+
+  <div class="two" style="margin-top:26px">
+    <div class="panel quiz" id="quiz"></div>
+    <div><h3>Sources</h3><ul class="src asof" style="padding-left:18px">
+      <li><a href="https://newsonair.gov.in/air-chief-marshal-ashutosh-dixit-takes-charge-as-29th-chief-of-air-staff/">News on AIR: ACM Ashutosh Dixit takes charge</a></li>
+      <li><a href="https://www.psuconnect.in/news/air-marshal-inderpal-singh-walia-takes-over-as-vice-chief-of-the-air-staff-on-1-nov-2026">Air Marshal I.S. Walia takes over as VCAS</a></li>
+      <li><a href="https://www.indiatodayne.in/amp/national/story/gen-ns-raja-subramani-takes-charge-as-indias-chief-of-defence-staff-prioritises-military-reforms-1400239-2026-05-31">Gen N.S. Raja Subramani takes charge as CDS</a></li>
+      <li><a href="https://www.businesstoday.in/india/story/need-40-jets-yearly-to-stem-decline-air-chief-marshal-highlights-fighter-shortage-hurting-iaf-559386-2026-10-04">Business Today: 29 squadrons, 36–40 jets a year</a></li>
+      <li><a href="https://ddnews.gov.in/en/tag/indigenous-lca-mark-1a/">DD News: LCA Mk1A to join this fiscal</a></li>
+      <li><a href="https://www.newsonair.gov.in/indian-air-force-bids-farewell-to-legendary-mig-21-after-six-decades-of-service">News on AIR: MiG-21 farewell</a></li>
+      <li><a href="https://afcat.cdac.in/AFCAT/selectionProcess">AFCAT selection process (official)</a></li>
+      <li><a href="https://ssbcrackexams.com/?p=196514">AFCAT 01/2027 notification dates</a></li>
+      <li><a href="https://ssbcrackexams.com/?p=196290">AFCAT 01/2027 expected result and AFSB window</a></li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- ============ OLQ ============ -->
+<section id="v-olq" hidden>
+  <h2>The 15 officer-like qualities</h2>
+  <p class="note">Every assessor at the board looks for the same 15 qualities, grouped into four factors. In the interview, you show them through true examples, not by naming them.</p>
+  <div id="olqBox"></div>
+  <div class="two">
+    <div><h3>Do and don’t</h3><ul class="dl" id="dos"></ul></div>
+    <div><h3>How the five days usually run</h3><ul class="days" id="days"></ul></div>
+  </div>
+  <div class="panel" style="margin-top:24px"><h3>Interview day checklist</h3><div class="checks" id="checks"></div></div>
+</section>
+</main>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const OLQ = {
+  EI:"Effective intelligence", RA:"Reasoning ability", OA:"Organising ability", PE:"Power of expression",
+  SA:"Social adaptability", CO:"Cooperation", SR:"Sense of responsibility",
+  IN:"Initiative", SC:"Self-confidence", SD:"Speed of decision", IG:"Ability to influence the group", LV:"Liveliness",
+  DE:"Determination", CR:"Courage", ST:"Stamina" };
+
+const CATS = [
+  ["self","About you"],["family","Family"],["edu","Education"],["hobby","Hobbies & sports"],["social","Friends & social life"],
+  ["why","Why IAF & your career"],["aware","Strengths & weaknesses"],["lead","Leadership & teamwork"],["sit","Situations & ethics"],
+  ["iaf","IAF & defence knowledge"],["ca","Current affairs"],["women","Women in the forces"],["stress","Pressure & tricky questions"] ];
+
+const BANK = {
+self:[
+["Tell me about yourself.","PE SC","Two minutes, in order: where you are from, family, education, interests, why you are here. Keep it true and specific; the IO will pick threads from it."],
+["Describe your typical day, from waking up to going to bed.","OA SR","Give real times. A routine that includes fitness, study and helping at home shows organisation."],
+["What three words would your friends use to describe you? Give an example for each.","SA PE","The examples matter more than the adjectives."],
+["What is the biggest achievement of your life so far?","DE SC","Pick something you worked for, not something that happened to you. Say what it took."],
+["What is the biggest mistake you have made, and what did you learn?","SR CR","Own it fully, no blaming. End with what you do differently now."],
+["Who is your role model and why?","RA PE","Anyone works, from a parent to a pilot, if you can say what you actually copy from them."],
+["What makes you angry, and how do you handle it?","SA SC","Be honest, then show the control you use."],
+["How do you handle stress before an exam or a big day?","ST SC","Name a real habit: a run, a plan, sleep, talking to someone."],
+["What did you do in the last one year, month by month?","OA SR","Revise this before the interview. Gaps in the timeline invite tough questions."],
+["Which book are you reading now? What is it about?","EI PE","Only name a book you really read. Expect a follow-up on its main idea."],
+["What do you do on a free Sunday?","LV SA","A mix of rest, people and something productive sounds natural."],
+["How would you rate yourself out of 10 as a person? Why not 10?","SC RA","Give a confident number with one honest area you are working on."]],
+family:[
+["Tell me about your family.","SA PE","Name, occupation and one line on each person. Speak warmly."],
+["What exactly does your father do at work?","EI","Know the organisation, the role and what a working day looks like. ‘Business’ alone is not an answer."],
+["What does your mother do? What have you learnt from her?","SA","One real lesson with an example."],
+["Who are you closest to in your family, and why?","SA","Fine to pick anyone; be ready to say how you get along with the others."],
+["How do you help at home?","SR CO","Concrete chores and responsibilities, not ‘whatever is needed’."],
+["What does your family think about you joining the Air Force?","DE SR","If anyone is worried, say how you have addressed it."],
+["Tell me about a disagreement with your parents and how it was resolved.","SA RA","Shows maturity: listening, explaining, compromising."],
+["What is your family’s monthly income and how is it managed?","SR EI","Know rough figures; it is a normal question."],
+["Is there any defence background in your family or neighbourhood?","IN","If none, say what inspired you instead."],
+["What do your siblings do? How often do you talk?","SA","Know their studies or jobs in detail."]],
+edu:[
+["Tell me about your school: name, location, how you travelled there.","PE OA","A rapid-fire favourite. Practise saying it in 30 seconds."],
+["What were your marks in 10th and 12th? Why the difference?","RA SR","Know exact percentages. Explain any drop honestly and what you changed."],
+["Which was your favourite subject and why? Which did you like least?","EI PE","For the least favourite, say what you did to cope."],
+["Who was your favourite teacher and why?","SA PE","A specific memory makes it believable."],
+["Why did you choose your graduation stream?","RA DE","Show it was your decision, with reasons."],
+["Explain one concept from your main subject in simple words.","EI PE","The IO checks whether you understand what you studied. Prepare three or four such topics."],
+["Did you have any backlogs or a gap year? What did you do?","SR CR","Be truthful; describe how you used the time."],
+["What positions of responsibility did you hold in school or college?","SR IG","Say what you did in the role, not just the title."],
+["What co-curricular activities did you take part in?","LV IN","Name the events, your part and the results."],
+["Tell me about a project or presentation you led.","OA IG","Planning, dividing the work, handling a problem, the result."],
+["How did you prepare for AFCAT?","OA DE","Your plan, hours, sources and score show organisation."],
+["If you could change one thing about your college, what would it be?","RA IN","Constructive and practical, not a complaint."]],
+hobby:[
+["What are your hobbies? When did you last do them?","LV DE","Only list what you actually do. Expect ‘when last?’ and ‘what have you achieved?’."],
+["What have you learnt from your hobby?","RA PE","Link it to a quality: patience, discipline, creativity."],
+["Which sports do you play, and at what level?","ST CO","Know the rules, positions, famous players and your own record."],
+["Explain the rules of your favourite sport.","EI PE","A common follow-up. Be precise."],
+["Who is your favourite sportsperson and why?","PE","Know their recent achievements."],
+["What is your fitness routine? How long do you take to run 2.4 km?","ST DE","Give real numbers. Fitness matters in the Air Force."],
+["Have you done NCC, NSS or any adventure activity?","CR IN","Describe a moment that tested you."],
+["Tell me about a time your team lost. What happened next?","CO DE","Show how you bounced back."],
+["What music or films do you like? What did you watch recently?","LV SA","Fine to be light; be ready for ‘what was the message?’."],
+["If you had a free month, what would you learn?","IN LV","A real plan shows curiosity."]],
+social:[
+["Tell me about your best friends. What do they do?","SA","Name three or four with what they do. The IO checks whether you build close relationships."],
+["How do you make new friends in a new place?","SA IN","Concrete steps, like joining a sport or helping someone."],
+["Have you ever fought with a friend? How was it sorted out?","SA RA","Shows you resolve conflict maturely."],
+["What do you and your friends do when you meet?","LV SA","Normal, healthy activities."],
+["How do your friends help you, and how do you help them?","CO","A specific example both ways."],
+["What do you do for your neighbourhood or society?","SR IN","Small real actions count: teaching children, a drive, helping elders."],
+["Have you ever led your friends to do something good?","IG IN","Shows the ability to influence."],
+["How would your friends describe you as a team member?","CO SA","Use an example from a group task."],
+["What do you dislike in people? How do you deal with them?","SA RA","A balanced, tolerant answer."],
+["Are you equally comfortable with men and women as friends and colleagues?","SA","Show you work well with everyone; the forces are mixed teams."]],
+why:[
+["Why do you want to join the Indian Air Force?","DE PE","Your own reasons, with the moment it started. Avoid only ‘uniform and respect’."],
+["Why the Air Force and not the Army or Navy?","RA EI","Talk about the Air Force’s role and what draws you to it."],
+["Why this branch? Would you accept another branch?","RA DE","Know the duties of Flying, Ground Duty Technical and Ground Duty Non-Technical."],
+["What will you do if you are not recommended this time?","DE SC","Calm: analyse, improve, try again. Mention your backup without making it sound like plan A."],
+["Have you attended an SSB or AFSB before? What did you learn?","RA DE","Show specific improvements since then."],
+["What do you know about the life of an Air Force officer?","EI","Training at the Air Force Academy, Dundigal; postings and transfers; responsibility for the people under you."],
+["What do you think you will do on your first day after commissioning?","EI LV","Be realistic: report to your unit, learn, meet your team."],
+["What other jobs or exams have you applied for?","SR DE","Be honest; explain why the Air Force is your first choice."],
+["How will you handle a posting in a remote place, far from family?","SA ST","Positive and practical; show you have thought about it."],
+["What qualities does an officer need? Which of them do you have?","SC RA","Name a few officer-like qualities with your own examples."],
+["Where do you see yourself ten years from now?","DE RA","Professional growth in the Air Force; specific but not arrogant."],
+["What is the pay of a Flying Officer?","EI","Know it approximately; check the latest figures before your interview."],
+["Why should we select you?","SC PE","Two or three qualities with evidence; no boasting."],
+["Is there anything you would like to ask me?","IN SC","Have one genuine question about training or service life ready."]],
+aware:[
+["What are your strengths? Give examples.","SC RA","Three strengths, each with a short real example."],
+["What are your weaknesses? What are you doing about them?","SR CR","Real weaknesses (not ‘I work too hard’) and the action you are taking."],
+["What do your parents say you need to improve?","SR","Shows self-awareness."],
+["Tell me about a failure that changed you.","DE CR","The change is the point."],
+["When did you last feel really proud of yourself?","SC","Something recent and modest."],
+["When did you last cry, and why?","SA CR","Honest and brief; shows emotional balance."],
+["If your best friend were sitting here, what would they say about you?","SA PE","Say what your friends would truly say."],
+["Do you get nervous? How do you deal with it?","SC ST","Normal to admit; show your technique."],
+["Which of your habits would you like to change?","SR","One habit and your plan."],
+["What criticism have you received recently? How did you take it?","SA SR","Show you accept feedback."],
+["How do you decide when you have very little time?","SD RA","A real example with the steps you took."],
+["What is something you are still not good at?","SR SC","Honest, with what you are doing about it."]],
+lead:[
+["Tell me about a time you led a group.","IG OA","Situation, what you did, the result. Say ‘I’ for your own actions."],
+["Have you ever taken the initiative without being asked?","IN SR","A small, real example beats a dramatic invented one."],
+["A team member is not doing their share. What do you do?","IG SA","Talk privately, understand why, help, then escalate if needed."],
+["Describe a time you convinced others to accept your idea.","IG PE","Show listening and reasoning, not force."],
+["What is the difference between a leader and a boss?","RA PE","Keep it short, with an example."],
+["When did you follow someone else’s plan even though you disagreed?","CO SA","Shows you can be a team player."],
+["How do you motivate a tired team?","IG LV","Lead by example, small goals, a little humour."],
+["Tell me about a time you took responsibility for a group’s mistake.","SR CR","Owning it as a leader."],
+["How would you lead people older or more experienced than you?","SA IG","Respect their experience while doing your job."],
+["What would you do in your first week as the officer of a new team?","OA SA","Listen, learn, know your people, then act."]],
+sit:[
+["You see a friend cheating in an exam. What do you do?","SR CR","Integrity first, handled sensibly."],
+["You find a wallet with money and an ID card on the road. What do you do?","SR","Simple and honest: return it."],
+["You are on your way to report at AFSB and see an accident. What do you do?","SR SD","Help first, inform the authorities, then call the board and explain. Show your priorities."],
+["Your senior asks you to do something you think is wrong. What do you do?","CR RA","Raise it respectfully; refuse anything unlawful."],
+["You made a mistake that nobody noticed. Would you report it?","SR CR","Yes, and say why."],
+["Your friend is upset and wants to quit. How do you help?","SA IG","Listen first, then help them think it through."],
+["Your sister’s wedding clashes with an important duty. What do you do?","SR RA","Duty with respect for family; try to arrange both if possible."],
+["There is a fire in your hostel at night. What do you do?","SD CR","Raise the alarm, evacuate, call the fire service, help others, account for everyone."],
+["Someone is being bullied in front of you. What do you do?","CR SR","Step in safely and report it."],
+["You fail an important test. What are your next three steps?","DE OA","Analyse, plan, act."],
+["Your team blames you for something you did not do. What do you do?","SA SC","Stay calm, clarify with facts, focus on fixing the problem."],
+["Your parents object to a decision you are sure about. What do you do?","SA DE","Explain respectfully and show you have thought it through."]],
+iaf:[
+["Who is the current Chief of the Air Staff?","EI","Air Chief Marshal Ashutosh Dixit, the 29th CAS, since 31 October 2026. Check the IAF facts tab again before your interview."],
+["What is the motto of the IAF and where is it from?","EI","‘Nabhah Sparsham Deeptam’ (Touch the sky with glory), from the Bhagavad Gita."],
+["When is Air Force Day? When was the IAF formed?","EI","8 October. The IAF was formed on 8 October 1932."],
+["Name the commands of the IAF and their headquarters.","EI","Seven: Western (New Delhi), South Western (Gandhinagar), Central (Prayagraj), Eastern (Shillong), Southern (Thiruvananthapuram), Training (Bengaluru), Maintenance (Nagpur)."],
+["What is the rank structure of IAF officers?","EI","Flying Officer, Flight Lieutenant, Squadron Leader, Wing Commander, Group Captain, Air Commodore, Air Vice Marshal, Air Marshal, Air Chief Marshal."],
+["Name the fighter aircraft the IAF flies today.","EI","Su-30MKI, Rafale, Tejas, Mirage 2000, MiG-29, Jaguar. The MiG-21 retired on 26 September 2025."],
+["Why is the IAF short of fighter squadrons? What is being done?","RA EI","About 29 squadrons against 42 sanctioned; Tejas Mk1A deliveries are late. Plans: Tejas Mk1A and Mk2, more fighters, the AMCA."],
+["What do you know about Operation Sindoor?","EI RA","May 2025 precision strikes on terror infrastructure in Pakistan and PoK after the Pahalgam attack; the IAF played a key role. Keep it factual and calm."],
+["What is the Tejas, and why does it matter?","EI","India’s indigenous light combat aircraft, built by HAL. 180 Mk1A are on order. A symbol of Aatmanirbharta."],
+["What is the AMCA?","EI","India’s fifth-generation stealth fighter programme."],
+["What does the IAF do in peacetime?","RA EI","Disaster relief, evacuations, airlifts, aid to civil authorities."],
+["Name some IAF transport aircraft and helicopters.","EI","C-17, C-130J, C-295, Il-76, An-32; Apache, Chinook, Prachand (LCH), ALH Dhruv, Mi-17."],
+["What is the S-400 and why does it matter?","EI","A long-range air defence system bought from Russia; used during Operation Sindoor."],
+["Who were the first three women fighter pilots of the IAF?","EI","Avani Chaturvedi, Bhawana Kanth and Mohana Singh, commissioned in 2016."],
+["Who is the CDS, and what does the CDS do?","EI","General N.S. Raja Subramani, the 3rd CDS, since 31 May 2026. Jointness, theatre commands, heads the Department of Military Affairs."],
+["What is the Agnipath scheme? What is your view?","RA PE","State the facts first, then a balanced view."]],
+ca:[
+["What are the top three news stories this week? Pick one and explain it.","EI PE","Read one newspaper daily. Structure: what happened, why it matters, your view."],
+["How are India’s relations with its neighbours right now?","RA EI","Facts and a balanced view, calm in tone."],
+["Name one government scheme for youth or women and explain it.","EI","Know the aim, who benefits and one fact."],
+["What does Aatmanirbhar Bharat mean in defence? Give examples.","EI RA","Tejas, Prachand, Akash, BrahMos exports, the private sector’s role."],
+["What is India’s defence budget this year?","EI","Union Budget 2026–27: ₹7.85 lakh crore for defence."],
+["What is a theatre command, and why is it needed?","RA","Integrated Army, Navy and Air Force command for one region; jointness."],
+["What are the main problems of your state? Suggest solutions.","RA IN","Two problems, practical solutions."],
+["What do you think about social media’s effect on young people?","RA PE","Balanced: benefits and harms, and your own habits."],
+["How does climate change affect India? What can you do?","RA SR","Facts plus personal action."],
+["Tell me about one recent Indian achievement in space or science.","EI","Know one in detail."],
+["Who is the Defence Minister? Who is the Navy chief?","EI","Rajnath Singh; Admiral Krishna Swaminathan (since 31 May 2026). Verify again before your interview."],
+["If you could make one law, what would it be?","RA IN","A clear problem, a practical law and how you would enforce it."]],
+women:[
+["What challenges do women face in the armed forces? How will you handle them?","RA DE","Honest and positive: fitness, time away from home, proving yourself. Show readiness."],
+["Should women be in combat roles?","RA PE","A balanced view with facts: women have flown IAF fighters since 2016."],
+["How will you balance family and service later in life?","OA SR","Show you have thought about it; many officers manage both."],
+["Which woman officer or pilot inspires you?","PE","Know her story."],
+["How would you lead a team that is mostly men?","IG SC","Competence, fairness and respect, the same as any leader."],
+["What will you do if someone doubts your ability because you are a woman?","SC CR","Calm confidence; let your performance speak; report misconduct if needed."],
+["What has changed for women in the forces in recent years?","EI","The fighter stream, permanent commission in more branches, NDA entry for women since 2022, women Agniveervayu."],
+["Are you physically ready for training? What are you doing for it?","ST DE","A real routine with numbers."]],
+stress:[
+["I don’t think you are suitable for the Air Force. Convince me.","SC CR","Stay calm, do not argue; give evidence of your qualities."],
+["You have failed before. Why should this time be different?","DE SC","Name specific improvements."],
+["Your answer does not match your PIQ. Explain.","SR RA","Correct yourself honestly; never cover up."],
+["Why are your marks lower now than before?","SR","An honest reason and what you did afterwards."],
+["What will you do if you get a posting you don’t like?","SA DE","Accept, adapt, make the best of it."],
+["If you are not selected, will you be disappointed?","SC DE","Yes, but you will learn and come back."],
+["What is one question you hoped I would not ask?","CR SC","Smile and answer honestly."],
+["You seem nervous. Why?","SC","Acknowledge it briefly, steady yourself and continue."],
+["Tell me something about yourself that is not in your PIQ.","PE IN","A genuine interest or experience."],
+["What will you do if you are selected but your parents say no?","RA SA","Explain how you would convince them respectfully."]]
+};
+
+const RAPID = [
+ {t:"School & family", q:["Tell me about your school: where it is and how you went there","your marks in 10th and 12th","your favourite and least favourite subjects, and why","your favourite teacher","the sports and activities you took part in","any positions of responsibility","your best friends there and what they do now","your father’s work","your mother’s work","your brothers and sisters","how you help at home"]},
+ {t:"College life", q:["Tell me about your college: when you joined and how you got admission","your course and your marks in each year","your favourite and least favourite subjects","any backlogs","your closest friends there","the activities you took part in","any responsibility you held","how you travelled to college","what you did in your free time","one thing you would change about your college"]},
+ {t:"Hometown & routine", q:["Where is your hometown","what it is famous for","three problems it faces","how you would solve them","your daily routine on a working day","your routine on a holiday","who your friends at home are and what they do","what you do for your neighbourhood"]},
+ {t:"Hobbies & fitness", q:["What are your hobbies","when you last did each one","what you have achieved in them","which sports you play and at what level","your position in the team","your fitness routine","how long you take to run 2.4 km","any adventure activity you have done","what you learnt from it"]},
+ {t:"Why the Air Force", q:["Why the IAF","why this branch","when you first thought of it","what your family thinks","what you know about life as an officer","what other careers you considered","previous SSB or AFSB attempts and what you learnt","what you will do if you are not recommended"]},
+ {t:"The last one year", q:["What you did in the last twelve months, month by month","what you achieved","what you failed at","something new you learnt","the books you read","how you prepared for this interview","the biggest decision you took","who helped you the most"]}
+];
+
+const OLQS = [
+ ["Planning and organising",[
+  ["EI","Effective intelligence","Practical sense to solve everyday problems, not book marks.","Answer the ‘what would you do’ questions with simple, workable steps."],
+  ["RA","Reasoning ability","Thinking logically and grasping things quickly.","Give reasons for your choices; connect cause and effect."],
+  ["OA","Organising ability","Arranging people, time and resources to get things done.","Describe your routine, how you plan your studies, an event you organised."],
+  ["PE","Power of expression","Putting your ideas across clearly and confidently.","Short, structured answers; no filler; look at the officer."]]],
+ ["Social adjustment",[
+  ["SA","Social adaptability","Fitting in with people and new situations.","Show friendships across backgrounds and how you settle into new places."],
+  ["CO","Cooperation","Working willingly with others towards a goal.","Team examples where you helped others succeed."],
+  ["SR","Sense of responsibility","Doing your duty without being watched.","Duties at home, roles you held, mistakes you owned."]]],
+ ["Social effectiveness",[
+  ["IN","Initiative","Starting things on your own when they need doing.","Real examples of acting first, in small or big ways."],
+  ["SC","Self-confidence","Belief in yourself, even under pressure.","Steady voice, honest ‘I don’t know’, no bluffing."],
+  ["SD","Speed of decision","Reaching sound decisions quickly.","Answer situation questions promptly with clear steps."],
+  ["IG","Ability to influence the group","Getting others to follow your ideas willingly.","Examples where friends or teams came round to your plan."],
+  ["LV","Liveliness","Staying cheerful and energetic, even when things are hard.","A natural smile, genuine interests, humour where it fits."]]],
+ ["Dynamic",[
+  ["DE","Determination","Keeping at a goal despite setbacks.","How you came back after a failure or a low score."],
+  ["CR","Courage","Taking calculated risks and standing up for what is right.","Adventure you tried; times you spoke up."],
+  ["ST","Stamina","Physical and mental endurance.","Your fitness routine and how you handle long, tough days."]]]
+];
+
+const CHECK = ["Call-up letter and AFCAT admit card","Original certificates (10th, 12th, graduation) and attested copies","Photo ID and passport-size photographs","A copy of the PIQ you filled. Read it again the night before","NCC or other certificates, if any","Formal clothes, ironed (formal shirt and trousers or a salwar suit), neat hair, minimal jewellery","Polished shoes; sports kit and running shoes for group tasks","Notebook, pens and a watch","Read the newspaper every morning of the AFSB","Revise your last one year, month by month","Check the IAF facts tab for any change in appointments","Sleep seven hours, eat light, reach on time"];
+
+const DOS = [["Be honest. The officer cross-checks your answers with your PIQ and psychological tests.",1],["In rapid fire, answer in the same order the questions were asked.",1],["Say ‘I don’t know, sir’ or ‘ma’am’ when you don’t; never bluff.",1],["Keep it a conversation: natural pace, eye contact, a relaxed smile.",1],["Own your mistakes and say what you learnt.",1],["Memorise scripted answers.",0],["Criticise your family, friends, college or seniors.",0],["Take extreme positions on sensitive topics. Give balanced views.",0],["Argue with the officer, even under stress questions.",0],["Fill the PIQ with hobbies you don’t actually do.",0]];
+
+const DAYS = [["Day 1","Reporting, document check. Stage 1: Officer Intelligence Rating test and Picture Perception & Discussion. Results the same day."],["Day 2","Stage 2 psychological tests: thematic apperception, word association, situation reaction, self-description."],["Days 3–4","Group testing tasks. Personal interviews run alongside, usually on these days."],["Flying only","CPSS (Computerised Pilot Selection System). It can be attempted only once in a lifetime."],["Last day","Conference: all assessors meet you briefly and decide. Results are announced."]];
+
+const QUIZ = [
+ ["Who is the current Chief of the Air Staff?",["Air Chief Marshal Ashutosh Dixit","Air Chief Marshal A.P. Singh","Air Chief Marshal V.R. Chaudhari","Air Chief Marshal R.K.S. Bhadauria"],0,"ACM Ashutosh Dixit took over as the 29th CAS on 31 October 2026."],
+ ["Who is the Vice Chief of the Air Staff?",["Air Marshal Inderpal Singh Walia","Air Marshal Ashutosh Dixit","Air Marshal Nagesh Kapoor","Air Marshal Tejpal Singh"],0,"Air Marshal I.S. Walia took over on 1 November 2026."],
+ ["What is the motto of the IAF?",["Nabhah Sparsham Deeptam","Sham No Varunah","Sarvatra Izzat-o-Iqbal","Satyameva Jayate"],0,"From the Bhagavad Gita: ‘Touch the sky with glory’."],
+ ["When is Air Force Day?",["8 October","15 January","4 December","26 January"],0,"15 January is Army Day and 4 December is Navy Day."],
+ ["Where is Training Command headquartered?",["Bengaluru","Nagpur","Prayagraj","Shillong"],0,"Maintenance Command is at Nagpur."],
+ ["Which is the only Marshal of the Indian Air Force?",["Arjan Singh","Subroto Mukerjee","Dilbagh Singh","Idris Hasan Latif"],0,"The five-star rank has been held only by Arjan Singh."],
+ ["How many fighter squadrons is the IAF sanctioned?",["42","29","36","50"],0,"It had about 29 in service in October 2026."],
+ ["Which aircraft retired on 26 September 2025 at Chandigarh?",["MiG-21","Jaguar","MiG-27","Mirage 2000"],0,"After about 62 years; the last unit was No. 23 Squadron, the Panthers."],
+ ["Which AFSB test is only for the Flying branch?",["CPSS","OIR test","PP&DT","TAT"],0,"And it can be attempted only once in a lifetime."],
+ ["Which city does NOT have an Air Force Selection Board?",["Bhopal","Dehradun","Mysuru","Guwahati"],0,"AFSBs: Dehradun, Mysuru, Gandhinagar, Varanasi, Guwahati."],
+ ["Who is the Chief of Defence Staff?",["Gen N.S. Raja Subramani","Gen Anil Chauhan","Gen Bipin Rawat","Gen Upendra Dwivedi"],0,"The 3rd CDS, since 31 May 2026."],
+ ["What rank do you get on commissioning?",["Flying Officer","Pilot Officer","Flight Lieutenant","Squadron Leader"],0,"Then Flight Lieutenant, Squadron Leader, Wing Commander…"],
+ ["Which rank comes right after Wing Commander?",["Group Captain","Air Commodore","Squadron Leader","Air Vice Marshal"],0,"Wing Commander → Group Captain → Air Commodore."],
+ ["Where is the Air Force Academy?",["Dundigal, Hyderabad","Dehradun","Pune","Bengaluru"],0,"Dehradun has the IMA; Pune has the NDA at Khadakwasla."],
+ ["What is the name of the indigenous Light Combat Helicopter?",["Prachand","Rudra","Apache","Chinook"],0,"Rudra is the armed version of the ALH Dhruv."],
+ ["The Surya Kiran team flies which aircraft?",["Hawk","Kiran","Tejas","ALH"],0,"Sarang is the helicopter display team."],
+ ["Operation Sindoor (May 2025) followed which attack?",["Pahalgam","Uri","Pulwama","Pathankot"],0,"Precision strikes on terror infrastructure in Pakistan and PoK."],
+ ["When is the AFCAT 01/2027 exam?",["31 January 2027","11 December 2026","8 October 2027","1 January 2028"],0,"Registration ran from 12 November to 11 December 2026."]
+];
+
+/* Example answers, written for one sample candidate (Neha, 22, B.Sc. Physics, Lucknow, NCC Air Wing).
+   They show structure and tone. Replace every fact with your own; never memorise. */
+const EX = {
+self0:"I’m Neha, 22, from Lucknow. My father is a junior engineer in the state power corporation and my mother teaches maths at a government school; my younger brother is in Class 11. I did my B.Sc. in Physics from Lucknow University with 78%. I play badminton every morning and sketch on Sundays. In college I was an NCC Air Wing cadet, and my first glider flight at camp is the day I decided I want to be an officer in the Air Force.",
+self3:"Clearing my NCC ‘B’ certificate with an A grade. I had failed the drill test the first time, so I practised every morning for six weeks with a senior who corrected me. The second time I was the right marker of my platoon. It taught me that failing once is just feedback.",
+self4:"In my second year I took on the fest decorations and a class project together, and didn’t tell anyone I was struggling. The project slipped by a week. I apologised to my group, and since then I plan on a weekly sheet and ask for help early.",
+self8:"December to February: final-year exams and AFCAT preparation, three hours a day. March: the AFCAT, then a month teaching maths to children in my colony. April and May: a fitness plan that brought my 2.4 km from 13 minutes to 11:20. June to August: an internship at the state remote-sensing centre. Since September: AFSB preparation, the newspaper daily and two mock interviews a week.",
+self11:"Seven. I’m disciplined, reliable and good with people. I lose three points because I sometimes take on too much, and I can be slow to speak up in a big group. I’m working on that by volunteering to anchor events.",
+family1:"He’s a junior engineer with the UP Power Corporation and looks after the substation for our area: checking the load, fixing faults, sending linemen when a line trips. In summer he often gets calls at night. From him I’ve learnt to stay calm when something breaks and fix the problem before blaming anyone.",
+family4:"I do the grocery shopping at weekends, pay the electricity and phone bills online and help my brother with physics. On Sundays I cook lunch so my mother gets a break.",
+family5:"My father is proud. My mother was worried about postings far away, so I took her to an Air Force Station open day, where she spoke to a woman officer. Now she is my biggest support.",
+family7:"About ₹85,000 a month. My parents plan the budget: a fixed part goes to savings and my brother’s education. I manage my own pocket money and keep a small record of it.",
+edu1:"92% in 10th and 84% in 12th. In 12th I took PCM and underestimated chemistry; I scored 68 in it. I joined a study group and switched to solving past papers, and in college my chemistry-related papers were among my best.",
+edu5:"Bernoulli’s principle: when air flows faster, its pressure drops. A wing is shaped so that air moves faster over the top, so the pressure above is lower than below, and that difference gives lift. That’s why an aircraft needs speed on the runway before it can take off.",
+edu6:"I took a year after 12th to prepare for NEET because my parents wanted me to try medicine. I didn’t clear it. I learnt that I need to choose my own path, so I joined B.Sc. and the NCC Air Wing, which brought me here.",
+edu10:"Three hours a day for four months: an hour each of English, maths and reasoning, and GK. Every Sunday I solved a previous paper against the clock and kept an error notebook. I scored 182.",
+hobby0:"Badminton and sketching. I play badminton every morning at six; the last time was today. I sketch on Sunday afternoons; my last one was a pencil sketch of my grandmother’s house. I won second prize at our college art exhibition last year.",
+hobby5:"Six days a week: 30 minutes of running or intervals, then 20 minutes of push-ups, squats and planks. I run 2.4 km in 11 minutes 20 seconds and do 25 push-ups. Sunday is rest and a long walk.",
+hobby7:"Our college badminton team lost the inter-college final 2–1. Everyone went quiet. I suggested we write down what went wrong, and we found our doubles pairs hadn’t practised together. Next season we fixed the pairs early and won.",
+social0:"Riya from school is preparing for CA; Ankit from college is a software engineer in Pune; Sana from NCC is doing her M.Sc. We have a group call every Sunday. Riya keeps me honest, Ankit makes me laugh and Sana pushes me in fitness.",
+social2:"Riya stopped talking to me for two days when I missed her birthday because of an NCC camp and forgot to tell her. I went to her home, apologised and explained, and we ended up laughing about it. Now important dates go into my calendar.",
+social5:"Every Saturday I teach maths to four children in our colony whose parents work late. During last year’s floods I helped our residents’ association collect clothes and food packets for the relief camp.",
+why0:"At my NCC Air Wing camp I flew in a glider for the first time and saw how cadets, instructors and ground crew worked as one team to make that flight safe. I want that life: responsibility, discipline and serving the country in the air. The Air Force also lets me use my physics every day.",
+why1:"I respect all three services. The Air Force is where my interests meet: aviation, technology and quick decisions. It is often the first to respond, in war or in a flood rescue, and I want to be part of that.",
+why2:"I’ve applied for Flying because I want to be in the cockpit, and my NCC flying confirmed it. If I’m offered Ground Duty, I’ll accept it, because every branch keeps the aircraft flying and I want to serve wherever the Air Force needs me.",
+why3:"I’ll be disappointed for a day. Then I’ll write down what I could have done better while it’s fresh, work on it and apply in the next AFCAT. Meanwhile I’ll continue my M.Sc. applications so the time is used well.",
+why4:"My first attempt, earlier this year, I was not screened in. My picture story was rushed and I hardly spoke in the discussion. Since then I’ve practised a story every day and joined a debate club, and I now speak in every group discussion.",
+why5:"Training at the Air Force Academy, Dundigal, then postings across India, including remote stations. An officer leads airmen, looks after their welfare and is responsible for equipment worth crores. Life is disciplined but social: the mess, sports and families living on the station.",
+why8:"I’d see it as a chance to learn. My father has also had postings away from home and our family managed. I’ll stay in touch on video calls, take up a sport there and get to know the area.",
+why9:"Responsibility, courage, influencing a team and staying calm under pressure. As NCC Senior Under Officer I was responsible for 40 cadets at camp; when one collapsed from heat during a march, I organised first aid and transport and informed the officer.",
+why10:"As a Squadron Leader, experienced in my role, perhaps an instructor, with at least one tough posting and further qualifications behind me.",
+why12:"Because I’m prepared and I stick it out. I’ve trained my fitness for a year, held responsibility for people in NCC, and when I fail I come back stronger, as with my NCC certificate. I want this as a career, not just a job.",
+why13:"Sir, what is one quality you have seen in the best young officers you’ve served with?",
+aware0:"Discipline: I’ve kept a 6 a.m. routine for two years. Reliability: my NCC unit trusted me with the camp roster. Calm under pressure: when the power failed during our college fest, I organised phone torches and kept the show going.",
+aware1:"I sometimes say yes to too many things; last semester it made me late on a project. Now I check my weekly plan before agreeing. I also hesitate in big groups, so I joined the debate club.",
+aware3:"Not clearing NEET. I had prepared for something my heart wasn’t in. It made me own my decisions, and the next one I took myself was to join the NCC Air Wing.",
+aware6:"Riya would say I’m dependable and stubborn: once I decide something, I don’t let go. She’d also say I talk too little at big gatherings.",
+aware10:"On a trek our group got separated as the light faded. I counted heads, sent the two fittest back to the last trail marker, kept the rest together with torches on and phoned the guide. We regrouped in 20 minutes.",
+lead0:"I led the decoration team for our college fest: eight volunteers and ₹15,000. I split them into three groups, made a timeline and checked progress every evening. Two days before, our supplier cancelled; I found a local one and we finished on time and within budget.",
+lead2:"First I’d talk to them privately to understand why: a problem at home, or not understanding the task. Then I’d help, or give them a task that suits their strengths, and agree on a check-in. If it still doesn’t work, I’d inform the person in charge.",
+lead3:"Our class wanted to drop a social project because of exams. I proposed cutting it to two Saturdays and splitting the work by where people lived. I showed them the plan, they agreed and we finished it.",
+lead6:"I’d take a share of the load myself first, break what’s left into small goals, give short breaks and keep spirits up with a joke or a song. People follow energy they can see.",
+lead9:"Learn everyone’s name and role, meet each person, understand the work and its problems, watch before changing anything, and check on my people’s welfare.",
+sit0:"I won’t help him. After the exam I’ll tell him clearly that it’s wrong and that I’ll report it if it happens again. In a serious exam, I’ll inform the invigilator there and then.",
+sit1:"I’ll check the ID and try to contact the owner. If I can’t, I’ll hand it in at the nearest police station and keep a note of it.",
+sit2:"I’ll stop, call 112 for an ambulance and police, give first aid if I can and move people to safety. Once help arrives, I’ll call the board, explain and get there as soon as possible. A life comes first, and an honest reason will be understood.",
+sit3:"I’ll respectfully ask for clarification and explain my concern. If it is against the rules or unlawful, I won’t do it, and I’ll report it through the proper channel.",
+sit4:"Yes. A mistake hidden today becomes a bigger problem tomorrow, and a team runs on trust. I’ll report it and suggest how to fix it.",
+sit5:"I’ll listen first, without advising. Then I’ll help them look at their options and remind them why they started. If they still want to quit after thinking calmly, I’ll respect that.",
+sit6:"Duty comes first. I’ll tell my family early, try to get leave or swap the duty properly; if that isn’t possible, I’ll join by video and visit as soon as I can.",
+sit7:"Shout to raise the alarm and call 101; wake people room by room and guide them out by the stairs; use an extinguisher only on a small fire and only if it’s safe; switch off the mains if I can; count everyone at the assembly point.",
+sit8:"Step in calmly and stop it, take the person away and report it to the warden or whoever is in charge. Bullying stops when someone stands up to it.",
+sit9:"Find out exactly why I failed, make a weekly plan aimed at those gaps, and test myself again before the next attempt.",
+sit10:"Stay calm, present the facts without accusing anyone, then get the team focused on fixing the problem. The truth comes out through the work.",
+sit11:"Listen to their reasons, share my plan and what I’ve found out, involve someone they trust, and respectfully stand by my decision.",
+iaf6:"The IAF is sanctioned 42 fighter squadrons but has about 29, because old jets like the MiG-21 retired while new ones like the Tejas Mk1A were delayed. The fix is faster indigenous production, the Tejas Mk1A and Mk2, more 4.5-generation fighters and the AMCA in the long run.",
+iaf7:"After the Pahalgam terror attack in April 2025, India struck terror infrastructure in Pakistan and PoK in May 2025 under Operation Sindoor. The IAF played a key role, and air defence systems such as the S-400 protected our airspace. It showed precise, measured use of air power.",
+iaf8:"India’s indigenous light combat aircraft, designed by ADA and built by HAL. 180 Mk1A are on order; deliveries are late, but the Air Chief said in November 2026 that it joins the fleet this financial year. It matters for self-reliance and for rebuilding squadron strength.",
+iaf10:"Disaster relief: flood and earthquake rescues, evacuating Indians from conflict zones, medical airlifts, fighting forest fires with helicopters and supplying remote areas.",
+iaf12:"A long-range surface-to-air missile system from Russia that can engage aircraft and missiles far away. India calls it Sudarshan Chakra. It strengthened our air defence during Operation Sindoor.",
+iaf15:"Agnipath, launched in 2022, recruits young people as Agniveers for four years and retains a quarter of them. Supporters say it lowers the average age and builds a trained pool of youth; critics worry about the short tenure and training depth. My view: it can work if training quality is protected and those who leave get good second careers. In November 2026 the Cabinet approved an optional two-year ‘Second Tour of Duty’ for Agniveers, which shows it is being refined.",
+ca0:"Parliament’s Winter Session is expected to begin in early December, and the government wants to bring back the delimitation-linked women’s reservation amendment, which fell short of a two-thirds majority in April. It matters because it decides how many seats each state gets and when women’s reservation starts. I think the process must be transparent and fair to every state, and built on consensus.",
+ca3:"Making what our forces need in India: the Tejas, the Prachand helicopter, the Akash missile, IG Defence’s JWALA counter-drone micro-missile, whose rocket motors were test-fired in October 2026. Most of the capital budget now goes to Indian industry. It saves money, creates jobs and keeps supplies secure in a war.",
+ca4:"₹7.85 lakh crore for 2026–27, a big rise after Operation Sindoor, with more for buying new equipment.",
+ca7:"It connects people and spreads awareness quickly, and I use it for news and learning. But it can be addictive, spread fake news and shorten attention spans. I limit myself to 30 minutes a day and check news against two sources.",
+ca8:"India faces heatwaves, floods and melting glaciers, and has set a net-zero target for 2070. At home we switched to solar water heating, and I use public transport and avoid single-use plastic.",
+women0:"Physical standards, time away from family and sometimes having to prove yourself more. I’ve started my fitness training early, my family supports me, and I believe performance earns respect. Women officers today fly fighters and command units.",
+women1:"Yes, on merit and to the same standards. The IAF has had women fighter pilots since 2016 and they have done well. The question is capability and training, not gender.",
+women4:"The way I’d lead anyone: know my job well, be fair, look after my team and lead from the front. Respect comes from competence.",
+women5:"I won’t argue; I’ll show them through my work. If it turns into harassment, I’ll report it through the proper channel.",
+stress0:"Sir, I respect your view. In the last year I’ve built my fitness, held responsibility for 40 cadets and recovered from failure. I’d ask you to judge me on what I do over these days.",
+stress1:"Last time I hardly spoke in the group discussion. Since then I’ve joined a debate club and practised every day; this time I opened the discussion and the group took up my ideas.",
+stress2:"Sir, you’re right, I made a mistake. What I wrote in my PIQ is correct; I got nervous. Thank you for pointing it out.",
+stress4:"I’ll accept it and make the best of it: learn about the place and its people and take up something new. Every posting has something to teach."
+};
+
+/* Questions candidates report being asked at AFSB interviews (paraphrased), with how to handle them. */
+const PYQ_SRC = [["Candidate account: 30+ AFSB interview questions faced","https://ssbcrackexams.com/afsb-interview-questions-that-i-faced/"],["Frequently asked AFSB personal interview questions","https://ssbcrackexams.com/frequently-asked-questions-afsb-personal-interview"]];
+const PYQ = [
+["Tell me about yourself. What is the meaning of your name?","PE SC","Know the meaning and origin of your name, and who chose it. A small personal touch."],
+["Tell me about the organisation of the IAF. What aircraft or technology was inducted recently?","EI","Commands, branches, ranks; recent news such as the Tejas Mk1A, C295 and counter-drone systems. Check the Current affairs tab."],
+["Did you join a coaching institute? What changed in you after it?","SR SC","Be honest; talk about what you learnt, not the institute."],
+["Who is better between you and your siblings?","SA","Avoid comparing; say what each of you is good at."],
+["What motivates you? How do you overcome failures?","DE","One real failure and the exact steps you took after it."],
+["Tell me about five national issues and your opinion on them.","EI RA","Keep five ready: one each from security, economy, environment, society and governance. Fact, then a balanced view."],
+["What do you think about India’s international relations?","EI RA","Neighbours, the big powers, Act East, the Gulf. Calm and factual."],
+["Tell me about this selection centre and city, the stations and route you came by. What did you observe?","EI LV","Note states, rivers, stations and landmarks on your way. Keep a small notebook during travel."],
+["What is your biggest fear?","CR SC","Honest and small; show how you are facing it."],
+["Are you in a relationship? If not, what qualities do you want in a partner?","SA","Answer simply and maturely; no embarrassment."],
+["You are alone in a jungle and a snake is coming towards you. What do you do?","SD CR","Stay still, back away slowly, don’t provoke it, move to open ground; if bitten, keep calm, immobilise the limb and get to hospital."],
+["How do you avoid arguments and keep healthy relationships?","SA","Listening, choosing the moment, apologising when wrong."],
+["Which place do you dream of visiting, and why?","LV","A specific place with a real reason; know a few facts about it."],
+["How do you convince your parents? Give examples from the past.","IG SA","Two real examples: you listened, explained, showed a plan."],
+["What is your favourite game? Tell me its history and rules.","EI","Know its origin, governing body, rules, recent champions."],
+["What does success mean to you?","RA","Your own definition, with an example from your life."],
+["You have ₹4 lakh in your hand right now. How would you spend it?","OA SR","A balanced, practical plan: family need, savings, skill, some help to others."],
+["God grants you five wishes. What would they be?","RA SR","A mix of personal, family and the country. Avoid only selfish or only grand wishes."],
+["How many states did you cross to reach this station?","EI","Observe your route. The officer checks awareness, not memory tricks."],
+["What shortcomings have you found at this selection centre so far?","RA CR","Be honest but polite; suggest an improvement."],
+["Describe five times you disagreed with your parents.","SA RA","Real situations; show how each was resolved."],
+["How many friends have you made here? Who did well in the tests?","SA","Know names and one thing about each; praise others generously."],
+["Name five mischievous things you did in school.","LV SA","Harmless, funny and true; shows you were a normal, lively student."],
+["What is the social, educational and political significance of your district?","EI","Know your district: famous for, economy, literacy, MPs/MLAs, problems."],
+["If you could ask me one question, what would it be?","IN SC","A genuine question about service life or leadership."],
+["Why did you choose this AFSB?","RA","A sensible reason: nearest, convenient travel, or a specific interest."],
+["What will you do if you are rejected this time?","DE","Analyse, improve, apply again; have a productive backup."],
+["How would you organise a calligraphy competition in your college?","OA","Permission, date, venue, publicity, judges, prizes, budget, a team with roles."],
+["Which group task did you like best?","LV","Name one and say what you learnt about yourself in it."],
+["Where will you go with your friends before the conference?","SA LV","A simple, sensible plan; shows you made friends."],
+["You’re leaving home for AFSB Dehradun and hear of flooding there. What do you do?","SD SR","Check official updates and the board’s helpline, plan an alternative route, inform the board, travel safely."],
+["Where does the IAF rank among the world’s air forces?","EI","Widely ranked among the largest; say ‘by size, about fourth’ only if you have checked a recent source."],
+["Name five major problems of India.","RA","Five clear ones, each with one solution."],
+["Name five major defence deals India has made with other nations.","EI","e.g. Rafale (France), S-400 (Russia), MQ-9B drones and MH-60R helicopters (USA), BrahMos exports. Verify before your board."],
+["What is the difference between the duties of the Flying, Technical and Administration branches?","EI","Flying: pilots. Technical: maintain aircraft and systems. Administration and other ground duties: run stations, logistics, accounts, education, meteorology."],
+["What did you learn here in the last few days?","RA LV","Something specific about yourself and others."],
+["How would you rate your performance in this attempt?","SC SR","Honest and balanced: strengths and one thing you’d do better."]
+];
+
+/* Big topics officers often raise. Balanced notes, not opinions to copy. */
+const TOPICS = [
+ {t:"Women in combat roles", f:["Women have flown IAF fighters since 2016 (Avani Chaturvedi, Bhawana Kanth, Mohana Singh).","Women have entered the NDA since 2022 and serve as Agniveervayu.","Most roles are now open to women in the IAF."], pro:["Selection on merit widens the talent pool.","Women have performed well in flying and command roles."], con:["Concerns raised about infrastructure, field conditions and equal physical standards."], bal:"Same standards, same training, judged on capability."},
+ {t:"Agnipath scheme", f:["Launched in 2022: Agniveers serve four years; about a quarter are retained.","4 November 2026: the Cabinet approved an optional two-year ‘Second Tour of Duty’; those who complete it can apply to become regular soldiers."], pro:["Younger forces and a trained pool of disciplined youth.","Lower long-term pension burden."], con:["Short tenure may limit training depth and unit cohesion.","Uncertain careers for those who leave."], bal:"It can work if training quality is protected and exits lead to good second careers; it is being refined."},
+ {t:"Theatre commands and jointness", f:["The plan is to bring the Army, Navy and Air Force of a region under one integrated command.","The CDS (Gen N.S. Raja Subramani since 31 May 2026) is mandated to push this reform."], pro:["Better joint planning and faster decisions in war.","Avoids duplication of resources."], con:["Concerns that scarce air assets get divided between theatres.","Needs new structures, doctrine and training."], bal:"Jointness is essential; the design must keep air power flexible."},
+ {t:"Self-reliance (Aatmanirbharta) in defence", f:["Indigenous platforms: Tejas, Prachand LCH, Akash, BrahMos, the C295 made in India.","The private sector now builds aircraft and missiles: the Tata–Airbus C295 line in Vadodara, IG Defence’s JWALA counter-drone missile."], pro:["Secure supplies in war, jobs, exports."], con:["Delays in programmes like the Tejas Mk1A; some critical technology (engines) still imported."], bal:"Keep importing what is urgent while building capacity at home."},
+ {t:"Drones and the future of air warfare", f:["Recent conflicts saw cheap drones used in large numbers.","Indian firm IG Defence test-fired rocket motors for its JWALA counter-drone micro-missile in October 2026.","There is still no global treaty on lethal autonomous weapons."], pro:["Drones are cheap, can do risky jobs without risking pilots."], con:["Swarms can overwhelm costly defences; ethical questions on autonomous weapons."], bal:"Manned aircraft, drones and counter-drone systems will work together; humans must stay in control of lethal decisions."},
+ {t:"The fighter squadron shortage", f:["About 29 fighter squadrons against 42 sanctioned (October 2026)."], pro:[], con:[], bal:"Speed up the Tejas Mk1A and Mk2, buy more fighters, build the AMCA, and count drones and air defence as part of overall air power."},
+ {t:"Operation Sindoor and responding to terror", f:["After the Pahalgam attack (April 2025), India struck terror infrastructure in Pakistan and PoK in May 2025.","Air defence systems including the S-400 played a key role."], pro:["Shows deterrence: terror attacks will draw a response."], con:["Risk of escalation between nuclear-armed neighbours; needs careful calibration."], bal:"Precise, measured force combined with diplomacy. Keep your answer factual and calm."},
+ {t:"India–China relations", f:["2020 Galwan clash; 2024 agreement on patrolling in eastern Ladakh.","13–21 November 2026: the IAF held a nine-day exercise near the LAC in Uttarakhand (Middle Sector)."], pro:["Trade and dialogue reduce tension."], con:["Border infrastructure gap and trust deficit remain."], bal:"Firm on the border, open to dialogue, strengthen capability."},
+ {t:"Social media and young people", f:["India has one of the world’s largest numbers of social media users."], pro:["Awareness, learning, connection, opportunity."], con:["Addiction, fake news, mental health, security risks (honey traps targeting personnel have been reported)."], bal:"Use it with discipline; as a future officer, be careful about what you share."},
+ {t:"Climate change and India", f:["India’s net-zero target is 2070.","COP31 was held in Antalya, Türkiye, 9–20 November 2026, with deep divisions over climate finance."], pro:[], con:[], bal:"India needs both growth and clean energy; the forces too face heat, floods and glacier melt, and do much of the disaster relief."}
+];
+
+const WHO = [["President","Droupadi Murmu"],["Vice President","C.P. Radhakrishnan"],["Prime Minister","Narendra Modi"],["Chief Justice","Surya Kant"],["Chief Election Commissioner","Gyanesh Kumar"],["RBI Governor","Sanjay Malhotra"],["Defence Minister","Rajnath Singh"]];
+
+const ROUTINE = [
+ ["news","Read today’s news (5 min)","Skim the brief below; say one item aloud in 30 seconds."],
+ ["quiz","Take the daily quiz (2 min)","Five questions from the news."],
+ ["qod","Answer the question of the day (3 min)","Out loud, against the timer. Then compare with the example."],
+ ["rf","Do one rapid fire (3 min)","Answer in order, then tick what you covered."],
+ ["olq","Revise one officer-like quality (2 min)","Think of one true example from your life."]
+];
+
+const DAILY_FALLBACK = {"updated": "2026-11-29", "days": [{"date": "2026-11-29", "title": "Fortnight roundup, 13–29 November", "items": [{"cat": "Defence", "h": "First Tejas Mk1A squadron due this financial year", "s": "Air Chief Marshal Ashutosh Dixit said on 16 November that the IAF will have a full squadron of the indigenous Tejas Mk1A by the end of this financial year (March 2027). The Mk2 is expected to roll out next year, and work on the fifth-generation AMCA continues.", "why": "The Tejas is central to rebuilding fighter squadron strength and to self-reliance.", "ask": "Why has the Tejas Mk1A been delayed, and what does it mean for the squadron shortage?", "src": "https://ddnews.gov.in/en/indigenous-lca-mark-1a-to-join-iaf-fleet-this-fiscal-lca-mark-2-rollout-expected-next-year-air-chief/"}, {"cat": "Defence", "h": "Agniveers get an optional two-year ‘Second Tour of Duty’", "s": "The Union Cabinet approved on 4 November a two-year Second Tour of Duty for Agniveers who are not retained after four years. The Defence Minister said at the Air Force Commanders’ Conference on 12 November that the decision came from the forces’ own feedback.", "why": "It is the biggest change to the Agnipath scheme since 2022.", "ask": "What is your view of the Agnipath scheme after this change?", "src": "https://newsonair.gov.in/extension-of-agniveers-a-way-to-prepare-country-for-changing-nature-of-warfare-rajnath-singh/"}, {"cat": "IAF", "h": "IAF holds nine-day exercise near the LAC in Uttarakhand", "s": "From 13 to 21 November the IAF exercised in the Middle Sector of the Line of Actual Control, with Su-30MKI, Rafale, Tejas and Mirage 2000 fighters, testing high-altitude operations, logistics and rapid deployment.", "why": "The Middle Sector borders Tibet; readiness there matters for India–China deterrence.", "ask": "Why does the IAF exercise in the mountains, and what is special about flying at high altitude?", "src": "https://www.indiandefensenews.in/2026/11/iaf-to-stage-major-air-combat-exercise.html"}, {"cat": "IAF", "h": "‘Sahayata Setu 2026’ disaster-relief exercise at Jamnagar", "s": "The annual joint Humanitarian Assistance and Disaster Relief exercise ran at Air Force Station Jamnagar on 17–19 November, with the three services, the Coast Guard, disaster agencies and foreign partners. The IAF flew Jaguars, C-130Js, Mi-17s and drones.", "why": "Peacetime relief work is a big part of what the IAF does.", "ask": "What role does the IAF play in a natural disaster?", "src": "https://ddnews.gov.in/en/iaf-showcases-air-power-multi-agency-coordination-in-major-hadr-exercise-in-gujarat/"}, {"cat": "Defence", "h": "Harimau Shakti 2026: India–Malaysia army exercise in Ipoh", "s": "The sixth edition of the India–Malaysia joint army exercise began at Ipoh, Malaysia, on 19 November and runs to 30 November, with 120 personnel from each side. It alternates between the two countries.", "why": "Part of India’s Act East policy and defence ties with ASEAN.", "ask": "Name three joint exercises India holds with its neighbours or ASEAN countries.", "src": "https://dailypioneer.com/india/sixth-edition-of-exercise-harimau-shakti-2026-commences-from-nov-19"}, {"cat": "National", "h": "Winter Session: delimitation-linked women’s reservation bill back on the agenda", "s": "Parliament’s Winter Session is likely to begin in the first week of December. The government is expected to push the constitutional amendment linking women’s reservation to delimitation, which failed to get a two-thirds majority on 17 April.", "why": "It decides how Lok Sabha seats are shared between states and when one-third reservation for women begins.", "ask": "What is delimitation, and why are some states worried about it?", "src": "https://telanganatoday.com/govt-may-push-delimitation-linked-womens-reservation-bill-in-winter-session"}, {"cat": "Economy", "h": "India–US trade deal close, says the government", "s": "Commerce Minister Piyush Goyal said in mid-November that the US has agreed to give Indian goods preferential access over competing countries. A February framework had already cut US tariffs on Indian goods from 50% to 18%. The two sides aim for $500 billion in trade by 2030.", "why": "The US is one of India’s largest export markets.", "ask": "How do tariffs affect India’s economy and jobs?", "src": "https://swarajyamag.com/news-brief/jaishankar-says-india-us-trade-agreement-could-be-sealed-soon-with-remaining-concerns-on-american-side"}, {"cat": "International", "h": "First-ever Trump–Xi–Putin trilateral summit in Shenzhen", "s": "On 19 November, on the sidelines of the APEC summit in Shenzhen, China, the leaders of the US, China and Russia held their first three-way talks. No agreement to cut nuclear arsenals was confirmed. The G20 summit follows in Miami in December.", "why": "Big-power deals shape India’s choices on Russia, China and the US.", "ask": "How should India balance its ties with the US, Russia and China?", "src": "https://www.aljazeera.com/news/2026/11/19/trump-meets-putin-and-xi-ahead-of-us-russia-china-trilateral-talks"}, {"cat": "International", "h": "COP31 climate summit held in Antalya, Türkiye", "s": "The UN climate conference ran from 9 to 20 November, with Türkiye as host and Australia leading the negotiations. Talks were deeply divided, above all over climate finance for developing countries.", "why": "India argues rich nations must pay more; its own net-zero target is 2070.", "ask": "What is India’s position on climate finance?", "src": "https://gulfnews.com/world/countries-air-grievances-in-search-of-cop31-climate-deal-1.500752218"}, {"cat": "Science", "h": "ISRO readies PSLV’s return after two failures", "s": "ISRO test-fired a revised PSLV third stage on 12 November after anomalies in that stage on two missions. The PSLV-XL TDS-01 technology mission is listed for no earlier than 30 November from Sriharikota.", "why": "The PSLV is ISRO’s workhorse rocket; its reliability matters for India’s space plans.", "ask": "Why is the PSLV called ISRO’s workhorse? Name two missions it launched.", "src": "https://www.isro.gov.in/Ground_test_of_third_stage_of_PSLV_PS3.html"}, {"cat": "Sports", "h": "India to host the 2029 Champions Trophy", "s": "The ICC Board, meeting in Bali, confirmed that India will host the 2029 Champions Trophy (9–28 October) and co-host the 2031 ODI World Cup with Bangladesh (9 October–23 November). It is India’s first Champions Trophy as host since 2006.", "why": "Hosting big events brings investment and soft power.", "ask": "Which ICC events has India hosted recently?", "src": "https://newsonair.gov.in/india-to-host-2029-champions-trophy-co-host-odi-world-cup-in-2031/"}], "quiz": [["By when does the IAF expect its first full squadron of Tejas Mk1A?", ["End of this financial year (March 2027)", "December 2026", "2028", "It is already complete"], 0, "The Air Chief said on 16 November 2026 that a squadron joins within this financial year."], ["How long is the new ‘Second Tour of Duty’ for Agniveers?", ["Six months", "One year", "Two years", "Four years"], 2, "The Cabinet approved a two-year Second Tour of Duty on 4 November 2026."], ["Where did the first Trump–Xi–Putin trilateral summit take place?", ["Beijing", "Shenzhen", "Miami", "Moscow"], 1, "It was held in Shenzhen on 19 November 2026, alongside the APEC summit."], ["Harimau Shakti is a joint army exercise between India and which country?", ["Nepal", "Indonesia", "Malaysia", "Thailand"], 2, "The sixth edition is being held at Ipoh, Malaysia, 19–30 November 2026."], ["Which country will co-host the 2031 ODI World Cup with India?", ["Sri Lanka", "Bangladesh", "Pakistan", "Nepal"], 1, "India hosts the 2029 Champions Trophy and co-hosts the 2031 ODI World Cup with Bangladesh."]]}]};
+
+</script>
+<script>
+{
+const $ = s => document.getElementById(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "aduuAFSB.v1";
+let S = {status:{}, notes:{}, piq:{}, mocks:[], check:{}, days:{}, quiz:{}};
+try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(S, JSON.parse(raw)); } catch (e) {}
+S.days = S.days || {}; S.quiz = S.quiz || {};
+let saveT = 0;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }, 250); };
+const toast = m => { const t = $("toast"); t.textContent = m; t.hidden = false; clearTimeout(t._h); t._h = setTimeout(() => t.hidden = true, 1900); };
+const shuffle = a => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "";
+
+/* ---- dates (the device's own clock and time zone) ---- */
+const ymd = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const TODAY = ymd(new Date());
+const dayNum = s => Math.round(Date.parse(s + "T00:00:00Z") / 864e5);
+const nice = (s, opt) => { const d = new Date(s + "T12:00:00"); return isNaN(d) ? s : d.toLocaleDateString("en-IN", opt || {weekday: "short", day: "numeric", month: "short"}); };
+
+/* ---- flatten bank, add reported AFSB questions ---- */
+CATS.push(["pyq", "Asked at AFSB (reported)"]); BANK.pyq = PYQ;
+const ALL = [];
+CATS.forEach(([c, name]) => BANK[c].forEach((r, i) => ALL.push({id: c + i, cat: c, catName: name, q: r[0], tags: r[1].split(" ").filter(k => OLQ[k]), tip: r[2], ex: EX[c + i] || ""})));
+const byId = Object.fromEntries(ALL.map(x => [x.id, x]));
+const tagHTML = t => t.map(k => `<span class="chip">${esc(OLQ[k])}</span>`).join("");
+const exHTML = x => x.ex ? `<details class="ex"><summary>Example answer</summary><blockquote>${esc(x.ex)}</blockquote><p class="exnote">A sample candidate’s answer (Neha, 22, B.Sc. Physics, NCC Air Wing). Copy the shape, never the words.</p></details>` : "";
+
+/* ---- daily routine and streak ---- */
+const doneCount = d => Object.values(S.days[d] || {}).filter(Boolean).length;
+function streak() {
+  let n = 0, t = new Date(TODAY + "T12:00:00");
+  if (doneCount(TODAY) < 3) t.setDate(t.getDate() - 1);
+  while (doneCount(ymd(t)) >= 3) { n++; t.setDate(t.getDate() - 1); }
+  return n;
+}
+function mark(k, v = true) {
+  const d = S.days[TODAY] = S.days[TODAY] || {}; const was = doneCount(TODAY);
+  d[k] = v; save(); renderRoutine(); figs();
+  if (was < 3 && doneCount(TODAY) >= 3) toast("Streak kept for today. Well done!");
+  else if (was < 5 && doneCount(TODAY) === 5) toast("All five done today. Excellent!");
+}
+function renderRoutine() {
+  const d = S.days[TODAY] || {};
+  $("rlist").innerHTML = ROUTINE.map(([k, t, s]) => `<li class="${d[k] ? "done" : ""}"><input type="checkbox" data-r="${k}" ${d[k] ? "checked" : ""} aria-label="${esc(t)}"><div><b>${esc(t)}</b><span>${esc(s)}</span></div><button class="btn sm" data-go="${k}">${d[k] ? "Again" : "Go"}</button></li>`).join("");
+  const c = doneCount(TODAY);
+  $("rMeter").innerHTML = `<i style="width:${c / 5 * 100}%;background:${c >= 3 ? "var(--grn)" : "var(--saf)"}"></i>`;
+  const n = streak(); $("stN").textContent = n === 0 ? "Start a streak" : n === 1 ? "1-day streak" : `${n}-day streak`;
+  $("stBest").textContent = c >= 3 ? `Today counts: ${c} of 5 done.` : `Finish ${3 - c} more task${3 - c === 1 ? "" : "s"} today to keep your streak.`;
+  let h = ""; const t = new Date(TODAY + "T12:00:00"); t.setDate(t.getDate() - 13);
+  for (let i = 0; i < 14; i++) { const k = ymd(t), m = doneCount(k); h += `<i class="${m >= 3 ? "on" : m ? "part" : ""}${k === TODAY ? " now" : ""}" title="${esc(nice(k))}: ${m} of 5"></i>`; t.setDate(t.getDate() + 1); }
+  $("dots").innerHTML = h;
+}
+$("rlist").addEventListener("change", e => { const k = e.target.dataset.r; if (k) mark(k, e.target.checked); });
+$("rlist").addEventListener("click", e => {
+  const k = e.target.dataset.go; if (!k) return;
+  if (k === "rf") { location.hash = "mock"; document.querySelector('[data-mode="rf"]').click(); return; }
+  const to = {news: "tNewsBox", quiz: "dQuiz", qod: "qodBox", olq: "olqDay"}[k];
+  $(to).scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start"});
+});
+
+/* ---- header figures ---- */
+function figs() {
+  const pr = Object.values(S.status).filter(v => v >= 1).length;
+  const n = streak();
+  $("figs").innerHTML = `<div class="fig1"><b>${n} day${n === 1 ? "" : "s"}</b><span>daily streak</span></div><div class="fig1"><b>${pr}/${ALL.length}</b><span>questions practised</span></div><div class="fig1"><b>${S.mocks.length}</b><span>full mocks</span></div>`;
+}
+
+/* ---- voice: Claude voice if offered, else the browser's voice ---- */
+let tts = null, dict = null, sampler = null;
+const cu = n => (window.claude && window.claude.use) ? window.claude.use(n).catch(() => null) : Promise.resolve(null);
+cu("tts").then(t => { tts = t; });
+cu("dictation").then(d => { dict = d; if (d) { $("mic").hidden = false; d.onFinal(({text}) => { const a = $("ans"); a.value = (a.value ? a.value.trimEnd() + " " : "") + text; }); d.onState(({state}) => { $("mic").textContent = state === "listening" ? "Stop" : "Speak my answer"; }); } });
+cu("sample").then(s => { sampler = s; if (s) $("fbBtn").hidden = false; });
+function browserSay(text, rate) {
+  if (!("speechSynthesis" in window)) { toast("Voice is not available in this browser"); return; }
+  speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = rate || 1;
+  const vs = speechSynthesis.getVoices(); const v = vs.find(v => /en-IN/i.test(v.lang)) || vs.find(v => /^en/i.test(v.lang)); if (v) u.voice = v;
+  speechSynthesis.speak(u);
+}
+function say(text, rate) {
+  if (tts) { tts.speak(text, {rate: rate || 1}).catch(e => { if (!e || e.code !== "viewer_stopped") browserSay(text, rate); }); }
+  else browserSay(text, rate);
+}
+
+/* ---- tabs / routes ---- */
+const VIEWS = ["today", "mock", "bank", "news", "piq", "facts", "olq"];
+function route() {
+  const v = VIEWS.includes(location.hash.slice(1)) ? location.hash.slice(1) : "today";
+  VIEWS.forEach(x => $("v-" + x).hidden = x !== v);
+  document.querySelectorAll("#tabs a").forEach(a => a.setAttribute("aria-current", a.getAttribute("href") === "#" + v ? "page" : "false"));
+  if (v === "bank") renderBank();
+  if (v === "piq") renderPIQQs();
+  if (v === "news") renderNews();
+  if (v === "today") renderRoutine();
+}
+addEventListener("hashchange", () => { route(); scrollTo(0, 0); });
+
+/* ---- reusable quiz ---- */
+function runQuiz(box, gen, title, onDone) {
+  const qs = gen(); let i = 0, sc = 0;
+  if (!qs.length) { box.innerHTML = `<h3>${esc(title)}</h3><p class="asof">No questions yet.</p>`; return; }
+  const show = () => {
+    if (i >= qs.length) {
+      const p = sc / qs.length;
+      box.innerHTML = `<h3>${esc(title)}: done</h3><p class="score">${sc}/${qs.length}</p><p>${p >= .9 ? "Excellent. You know this well." : p >= .6 ? "Good. Read the notes once more." : "Read the notes again, then try once more."}</p><button class="btn pri" data-again>Try again</button>`;
+      box.querySelector("[data-again]").onclick = () => runQuiz(box, gen, title, onDone);
+      if (onDone) onDone(sc, qs.length); return;
+    }
+    const [q, opts, ans, why] = qs[i]; const sh = shuffle(opts.map((o, k) => [o, k])); let done = false;
+    box.innerHTML = `<div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(title)}</h3><span class="chip">${i + 1} of ${qs.length} · score ${sc}</span></div><p style="font:600 22px/1.2 'Barlow Condensed',sans-serif;margin:12px 0">${esc(q)}</p>
+      ${sh.map(([o, k]) => `<button class="btn opt" data-i="${k}">${esc(o)}</button>`).join("")}<p class="asof qwhy" style="min-height:22px;margin:8px 0"></p><button class="btn pri qnext" hidden>${i === qs.length - 1 ? "See my score" : "Next"}</button>`;
+    box.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+      if (done) return; done = true; const k = +b.dataset.i;
+      box.querySelectorAll(".opt").forEach(x => { if (+x.dataset.i === ans) x.classList.add("right"); }); if (k !== ans) b.classList.add("wrong"); else sc++;
+      box.querySelector(".qwhy").textContent = why || ""; const nx = box.querySelector(".qnext"); nx.hidden = false; nx.focus();
+    });
+    box.querySelector(".qnext").onclick = () => { i++; show(); };
+  };
+  show();
+}
+const validQ = q => Array.isArray(q) && typeof q[0] === "string" && Array.isArray(q[1]) && q[1].length >= 2 && Number.isInteger(q[2]) && q[2] >= 0 && q[2] < q[1].length;
+
+/* ---- daily news (daily.json, with the copy built into this page as a fallback) ---- */
+let DAILY = DAILY_FALLBACK;
+const editions = () => (DAILY.days || []).filter(d => d && d.date && Array.isArray(d.items)).sort((a, b) => b.date < a.date ? -1 : 1);
+const latest = () => editions()[0];
+function newsLi(it, open) {
+  const u = safeUrl(it.src);
+  return `<li><span class="chip${/Defen|IAF/i.test(it.cat) ? " saf" : ""}">${esc(it.cat)}</span><h4>${esc(it.h)}</h4><p>${esc(it.s)}</p>
+    <details${open ? " open" : ""}><summary>Why it matters, and what the officer may ask</summary>${it.why ? `<p><b>Why it matters:</b> ${esc(it.why)}</p>` : ""}${it.ask ? `<p><b>The officer may ask:</b> ${esc(it.ask)}</p>` : ""}</details>
+    <div class="row src">${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">Source</a>` : ""}<button class="btn sm" data-sayn="${esc(it.h + ". " + it.s)}">Hear it</button></div></li>`;
+}
+document.addEventListener("click", e => { const t = e.target.closest("[data-sayn]"); if (t) say(t.dataset.sayn); });
+function renderDaily() {
+  const ed = latest();
+  $("tDate").textContent = nice(TODAY, {weekday: "long", day: "numeric", month: "long"});
+  if (!ed) { $("tEd").textContent = "No news edition yet."; $("tNews").innerHTML = ""; return; }
+  const late = ed.date < TODAY;
+  $("tEd").textContent = late ? `Latest edition: ${nice(ed.date)}${ed.title ? " · " + ed.title : ""}. Today’s edition arrives each morning.` : `Today’s edition${ed.title ? ": " + ed.title : ""}`;
+  $("tNewsH").textContent = late ? `Latest news (${nice(ed.date)})` : "Today’s news";
+  $("tNews").innerHTML = ed.items.slice(0, 8).map(it => newsLi(it)).join("") + (ed.items.length > 8 ? `<li class="asof">${ed.items.length - 8} more in Current affairs.</li>` : "");
+  const dq = (ed.quiz || []).filter(validQ);
+  const prev = S.quiz[ed.date];
+  runQuiz($("dQuiz"), () => shuffle(dq).slice(0, 5), prev != null ? `Daily quiz (last score ${prev}/${Math.min(5, dq.length)})` : "Daily quiz", sc => { S.quiz[ed.date] = Math.max(S.quiz[ed.date] || 0, sc); mark("quiz"); });
+  if (!$("v-news").hidden) renderNews();
+}
+$("newsDone").onclick = () => { mark("news"); toast("Marked. Say one story aloud in 30 seconds."); };
+fetch("daily.json", {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(d => { if (d && Array.isArray(d.days) && d.days.length) { DAILY = d; renderDaily(); fillNewsFilters(); } }).catch(() => {});
+
+/* ---- current affairs ---- */
+function fillNewsFilters() {
+  const eds = editions(); const cats = [...new Set(eds.flatMap(d => d.items.map(i => i.cat)).filter(Boolean))].sort();
+  const c = $("nc").value, d = $("nd").value;
+  $("nc").innerHTML = `<option value="">All categories</option>` + cats.map(x => `<option>${esc(x)}</option>`).join("");
+  $("nd").innerHTML = `<option value="">All editions (${eds.length})</option>` + eds.map(x => `<option value="${esc(x.date)}">${esc(nice(x.date))}</option>`).join("");
+  $("nc").value = cats.includes(c) ? c : ""; $("nd").value = eds.some(x => x.date === d) ? d : "";
+}
+function renderNews() {
+  const q = $("nq").value.trim().toLowerCase(), c = $("nc").value, d = $("nd").value; let n = 0;
+  const html = editions().filter(e => !d || e.date === d).map(e => {
+    const its = e.items.filter(it => (!c || it.cat === c) && (!q || [it.h, it.s, it.why, it.ask, it.cat].join(" ").toLowerCase().includes(q)));
+    n += its.length; if (!its.length) return "";
+    return `<h3 class="edhead">${esc(nice(e.date, {weekday: "long", day: "numeric", month: "long"}))}<span>${esc(e.title || "")}</span></h3><ul class="news">${its.map(it => newsLi(it)).join("")}</ul>`;
+  }).join("");
+  $("nList").innerHTML = html || `<p class="asof">Nothing matches.</p>`;
+  $("nCount").textContent = `${n} stor${n === 1 ? "y" : "ies"}`;
+}
+["nq", "nc", "nd"].forEach(id => $(id).addEventListener("input", renderNews));
+runQuiz($("aQuiz"), () => shuffle(editions().flatMap(e => (e.quiz || []).filter(validQ))).slice(0, 10), "Revision quiz: all editions");
+$("who").innerHTML = WHO.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
+$("topics").innerHTML = TOPICS.map(t => `<div class="panel"><h3>${esc(t.t)}</h3><h4>Facts</h4><ul>${t.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>${t.pro.length ? `<h4>In favour / strengths</h4><ul>${t.pro.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${t.con.length ? `<h4>Concerns</h4><ul>${t.con.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}<p class="bal"><b>A balanced line:</b> ${esc(t.bal)}</p></div>`).join("");
+
+/* ---- question of the day, OLQ of the day ---- */
+const EXPOOL = (() => { const ids = ALL.filter(x => x.ex).map(x => x.id); let seed = 20261129; const r = () => (seed = (seed * 1103515245 + 12345) % 2147483648) / 2147483648; for (let i = ids.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [ids[i], ids[j]] = [ids[j], ids[i]]; } return ids; })();
+const QOD = byId[EXPOOL[((dayNum(TODAY) % EXPOOL.length) + EXPOOL.length) % EXPOOL.length]];
+$("qodCat").textContent = QOD.catName; $("qodQ").textContent = QOD.q; $("qodTags").innerHTML = tagHTML(QOD.tags); $("qodTip").textContent = QOD.tip; $("qodA").textContent = QOD.ex;
+$("qodSay").onclick = () => say(QOD.q);
+$("qodEx").addEventListener("toggle", () => { if ($("qodEx").open) mark("qod"); });
+$("qodTry").onclick = () => { tryQ(QOD.id); };
+const OLQF = OLQS.flatMap(([f, items]) => items.map(x => [f, ...x]));
+{ const [f, k, n, d, h] = OLQF[((dayNum(TODAY) % OLQF.length) + OLQF.length) % OLQF.length];
+  $("olqDay").innerHTML = `<span class="chip saf">Officer-like quality of the day</span><p style="margin:10px 0 2px"><b>${esc(n)}</b> <span class="asof">· ${esc(f)}</span></p><p style="margin:4px 0">${esc(d)}</p><p class="asof" style="margin:4px 0 10px">In the interview: ${esc(h)}</p><label for="olqEx">One true example from your life</label><textarea id="olqEx" style="min-height:70px" placeholder="When did you show this? What exactly did you do?"></textarea><div class="row" style="margin-top:8px"><button class="btn pri" id="olqDone">Save my example</button></div>`;
+  const key = "olq_" + k; $("olqEx").value = S.notes[key] || "";
+  $("olqDone").onclick = () => { if (!$("olqEx").value.trim()) return toast("Write one real example first"); S.notes[key] = $("olqEx").value.trim(); mark("olq"); toast("Saved. It stays with your notes."); };
+}
+
+/* ---- dial timer ---- */
+const dial = $("dial"); let total = 120, left = 120, tick = null;
+function drawDial() {
+  const W = dial.clientWidth, H = dial.clientHeight; if (!W) return;
+  const cx = W / 2, cy = H / 2, R = Math.min(W, H) / 2 - 6, f = left / total;
+  const ink = getComputedStyle(document.body).color;
+  let t = ""; for (let i = 0; i < 60; i++) { const a = i / 60 * 2 * Math.PI - Math.PI / 2, l = i % 5 ? R * .06 : R * .12;
+    t += `<line x1="${cx + Math.cos(a) * (R * .84)}" y1="${cy + Math.sin(a) * (R * .84)}" x2="${cx + Math.cos(a) * (R * .84 - l)}" y2="${cy + Math.sin(a) * (R * .84 - l)}" stroke="currentColor" stroke-width="${i % 5 ? 1 : 2.4}" opacity="${i % 5 ? .45 : .9}"/>`; }
+  const a1 = -Math.PI / 2, a2 = a1 + f * 2 * Math.PI, r2 = R * .93, large = f > .5 ? 1 : 0;
+  const arc = f >= .999 ? `<circle cx="${cx}" cy="${cy}" r="${r2}" fill="none" stroke="var(--sky)" stroke-width="${R * .09}"/>` :
+    `<path d="M${cx + Math.cos(a1) * r2} ${cy + Math.sin(a1) * r2} A${r2} ${r2} 0 ${large} 1 ${cx + Math.cos(a2) * r2} ${cy + Math.sin(a2) * r2}" fill="none" stroke="${f < .2 ? "var(--saf)" : "var(--sky)"}" stroke-width="${R * .09}" stroke-linecap="round"/>`;
+  const nx = cx + Math.cos(a2) * R * .7, ny = cy + Math.sin(a2) * R * .7;
+  const mm = String(Math.floor(left / 60)), ss = String(left % 60).padStart(2, "0");
+  dial.innerHTML = `<circle cx="${cx}" cy="${cy}" r="${R}" fill="var(--card)" stroke="currentColor" stroke-width="3"/>${arc}${t}
+    <line x1="${cx}" y1="${cy}" x2="${nx}" y2="${ny}" stroke="var(--saf)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="${R * .05}" fill="currentColor"/>
+    <text x="${cx}" y="${cy + R * .42}" text-anchor="middle" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="${R * .3}" fill="currentColor" paint-order="stroke" stroke="var(--card)" stroke-width="6">${mm}:${ss}</text>
+    <text x="${cx}" y="${cy + R * .62}" text-anchor="middle" font-family="Barlow, sans-serif" font-size="${Math.max(13, R * .085)}" fill="currentColor" opacity=".75" paint-order="stroke" stroke="var(--card)" stroke-width="5">${tick ? "answering" : left < total ? "paused" : "ready"}</text>`;
+  dial.style.color = ink;
+}
+const dialRO = new ResizeObserver(drawDial); dialRO.observe(dial);
+function resetTimer() { clearInterval(tick); tick = null; total = left = +$("dur").value; $("tStart").textContent = "Start answering"; drawDial(); }
+$("dur").onchange = resetTimer; $("tReset").onclick = resetTimer;
+$("tStart").onclick = () => {
+  if (tick) { clearInterval(tick); tick = null; $("tStart").textContent = "Resume"; drawDial(); return; }
+  if (left <= 0) resetTimer();
+  $("tStart").textContent = "Pause";
+  tick = setInterval(() => { left = Math.max(0, left - 1); drawDial(); if (!left) { clearInterval(tick); tick = null; $("tStart").textContent = "Start again"; toast("Time. Wrap up in one sentence."); } }, 1000);
+  drawDial();
+};
+
+/* ---- one question mode ---- */
+const fsel = $("oneFilter");
+fsel.innerHTML = `<option value="">All topics</option><option value="weak">Not yet confident</option><option value="ex">With an example answer</option>` + CATS.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("");
+let cur = null;
+function loadOne(n) {
+  cur = n; $("oneCat").textContent = n.catName; $("oneQ").textContent = n.q; $("oneTags").innerHTML = tagHTML(n.tags); $("oneTip").textContent = n.tip;
+  $("oneEx").hidden = !n.ex; $("oneEx").open = false; $("oneA").textContent = n.ex;
+  $("ans").value = ""; $("fbOut").hidden = true; $("fbOut").textContent = ""; resetTimer();
+}
+function pickOne() {
+  const f = fsel.value;
+  let pool = ALL.filter(x => !f || (f === "weak" ? (S.status[x.id] || 0) < 2 : f === "ex" ? x.ex : x.cat === f));
+  if (!pool.length) pool = ALL;
+  let n = pool[Math.floor(Math.random() * pool.length)]; if (cur && pool.length > 1 && n.id === cur.id) n = pool[(pool.indexOf(n) + 1) % pool.length];
+  loadOne(n);
+}
+function tryQ(id) { location.hash = "mock"; document.querySelector('[data-mode="one"]').click(); loadOne(byId[id]); }
+fsel.onchange = pickOne; $("oneNext").onclick = pickOne; $("oneSpeak").onclick = () => cur && say(cur.q);
+$("saveAns").onclick = () => { if (!cur || !$("ans").value.trim()) return toast("Write or speak your points first");
+  S.notes[cur.id] = ((S.notes[cur.id] || "") + "\n" + $("ans").value.trim()).trim(); S.status[cur.id] = Math.max(1, S.status[cur.id] || 0); save(); figs();
+  if (cur.id === QOD.id) mark("qod"); toast("Saved to this question’s notes"); };
+$("mic").onclick = () => { if (!dict) return; if ($("mic").textContent === "Stop") { dict.stop().catch(() => {}); return; }
+  dict.start().catch(e => { if (e && e.code === "not_granted") $("mic").hidden = true; }); };
+let fbAbort = null;
+$("fbBtn").onclick = async () => {
+  if (!sampler || !cur) return; const a = $("ans").value.trim(); if (a.length < 15) return toast("Add your answer first, at least a few lines");
+  if (fbAbort) fbAbort.abort(); fbAbort = new AbortController();
+  const out = $("fbOut"); out.hidden = false; out.textContent = "Thinking…"; $("fbBtn").disabled = true;
+  const prompt = `You are a senior Interviewing Officer at an Indian Air Force Selection Board (AFSB), coaching a woman candidate for the AFSB personal interview.
+Question the officer asked: "${cur.q}"
+What the officer looks for here: ${cur.tags.map(k => OLQ[k]).join(", ")}.
+The candidate's answer (her notes or spoken words): """${a}"""
+Give feedback in plain text, under 170 words, using exactly these four headings, each on its own line:
+What worked
+What to improve
+Points to add
+Likely follow-up questions
+Be specific, honest and encouraging. Judge against the officer-like qualities where relevant. Do not write a full scripted answer and do not invent facts about her life. No markdown symbols.`;
+  try { const r = await sampler(prompt, {signal: fbAbort.signal, modelTier: "default", onText: ({text}) => { out.textContent = text; }}); out.textContent = r.text; }
+  catch (e) { if (e && e.code === "not_granted") { $("fbBtn").hidden = true; out.hidden = true; } else if (e && e.code === "rate_limited") out.textContent = "Feedback is busy right now. Try again in a minute."; else if (!(e && e.name === "AbortError")) out.textContent = "Couldn’t get feedback this time."; }
+  finally { $("fbBtn").disabled = false; }
+};
+
+/* ---- rapid fire ---- */
+function piqRapid() {
+  const p = S.piq, q = [];
+  if (p.home) q.push(`your hometown ${p.home}: what it is famous for and its problems`);
+  if (p.father) q.push(`your father’s work as ${p.father}`); if (p.mother) q.push(`your mother’s work as ${p.mother}`);
+  if (p.sib) q.push(`your siblings: ${p.sib}`); if (p.p10 || p.p12) q.push(`your marks in 10th${p.p10 ? " (" + p.p10 + "%)" : ""} and 12th${p.p12 ? " (" + p.p12 + "%)" : ""}`);
+  if (p.course) q.push(`your ${p.course}${p.college ? " at " + p.college : ""} and your marks`);
+  (p.hobbies || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 2).forEach(h => q.push(`your hobby ${h}: when you last did it`));
+  (p.sports || "").split(",").map(s => s.trim()).filter(Boolean).slice(0, 2).forEach(h => q.push(`${h}: your level and position`));
+  if (p.resp) q.push(`what you did as ${p.resp}`); if (p.branch) q.push(`why ${p.branch}`);
+  return q.length >= 4 ? {t: "From your PIQ", q: ["Tell me about " + q[0]].concat(q.slice(1))} : null;
+}
+function rfSets() { const pq = piqRapid(); return (pq ? [pq] : []).concat(RAPID); }
+let rfCur = null;
+function fillRF(i) {
+  const sets = rfSets(); $("rfSet").innerHTML = sets.map((s, k) => `<option value="${k}">${esc(s.t)}</option>`).join("");
+  $("rfSet").value = String(Math.min(i || 0, sets.length - 1)); setRF();
+}
+function setRF() {
+  const s = rfSets()[+$("rfSet").value] || RAPID[0]; rfCur = s;
+  $("rfTitle").textContent = s.t; $("rfList").innerHTML = s.q.map(x => `<li>${esc(x)}</li>`).join(""); $("rfList").hidden = true; $("rfShow").textContent = "Show the questions";
+  $("rfBoxes").innerHTML = s.q.map((x, k) => `<label><input type="checkbox" data-k="${k}"> ${esc(x)}</label>`).join(""); $("rfOrder").checked = false; rfScore();
+}
+function rfScore() {
+  const n = rfCur.q.length, c = document.querySelectorAll("#rfBoxes input:checked").length, o = $("rfOrder").checked;
+  $("rfScore").textContent = `${c}/${n}`;
+  $("rfMsg").textContent = c === 0 ? "Tick as you check yourself." : c === n && o ? "Excellent: complete and in order. That’s what the officer wants." : c >= n * .75 ? (o ? "Strong. Try for every part next time." : "Good coverage. Now work on keeping the order.") : "Keep practising. Link each question to a keyword as you hear it.";
+}
+$("rfSet").onchange = setRF; $("rfBoxes").onchange = () => { rfScore(); if (!(S.days[TODAY] || {}).rf) mark("rf"); }; $("rfOrder").onchange = rfScore;
+$("rfPlay").onclick = () => { if (rfCur) say(rfCur.q.join(". ") + ".", 1.1); };
+$("rfShow").onclick = () => { const l = $("rfList"); l.hidden = !l.hidden; $("rfShow").textContent = l.hidden ? "Show the questions" : "Hide the questions"; };
+$("rfAgain").onclick = () => { const n = rfSets().length; $("rfSet").value = String((+$("rfSet").value + 1) % n); setRF(); };
+
+/* ---- full mock ---- */
+const rnd = c => { const a = BANK[c]; const i = Math.floor(Math.random() * a.length); return byId[c + i]; };
+let plan = [], step = -1, clockT = null, t0 = 0;
+function buildPlan() {
+  const opener = {catName: "Opening", q: "Good morning. Please sit down. How was your journey? Tell me about yourself."};
+  const rf1 = Object.assign({}, piqRapid() || RAPID[0]); const rf2 = RAPID[4];
+  plan = [opener, {catName: "Rapid fire", rf: rf1}, rnd("edu"), rnd("hobby"), rnd("social"), {catName: "Rapid fire", rf: rf2}, rnd("aware"), rnd("lead"), rnd("sit"), rnd("pyq"), rnd("iaf"), rnd("iaf"), rnd("ca"), rnd("women"), rnd("stress"),
+    {catName: "Closing", q: "That’s all from my side. Is there anything you would like to ask me?"}];
+}
+function showStep() {
+  const s = plan[step]; $("fullStep").textContent = `${step + 1} of ${plan.length} · ${s.catName}`;
+  $("fullBody").innerHTML = s.rf ? `<p class="q">${esc(s.rf.t)}</p><ol class="rf">${s.rf.q.map(x => `<li>${esc(x)}</li>`).join("")}</ol>` : `<p class="q">${esc(s.q)}</p>`;
+  $("fullGo").textContent = step === plan.length - 1 ? "Finish the interview" : "Next question";
+  say(s.rf ? s.rf.q.join(". ") : s.q, s.rf ? 1.1 : 1);
+}
+const fmt = ms => { const s = Math.floor(ms / 1000); return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); };
+$("fullGo").onclick = () => {
+  if (step === -1) { buildPlan(); step = 0; t0 = Date.now(); $("fullRate").hidden = true; $("fullSpeak").hidden = false;
+    clockT = setInterval(() => $("fullClock").textContent = fmt(Date.now() - t0), 1000); showStep(); return; }
+  if (step < plan.length - 1) { step++; showStep(); return; }
+  clearInterval(clockT); $("fullSpeak").hidden = true; $("fullStep").textContent = "Done";
+  $("fullBody").innerHTML = `<p class="q">Thank you. You may go.</p><p style="margin:0">That took ${fmt(Date.now() - t0)}. Now rate yourself on the right while it’s fresh.</p>`;
+  $("fullGo").textContent = "Start another"; $("fullRate").hidden = false; step = -2; $("fullRate").dataset.mins = Math.round((Date.now() - t0) / 60000);
+};
+$("fullSpeak").onclick = () => { const s = plan[step]; if (s) say(s.rf ? s.rf.q.join(". ") : s.q, s.rf ? 1.1 : 1); };
+const FACT = ["Planning and organising", "Social adjustment", "Social effectiveness", "Dynamic"];
+$("rateBox").innerHTML = FACT.map((f, i) => `<label for="r${i}" style="margin:0">${f}</label><output id="o${i}">3</output><input type="range" id="r${i}" min="1" max="5" value="3" style="grid-column:1/-1" aria-label="${f}">`).join("");
+$("rateBox").oninput = e => { if (e.target.id && e.target.id[0] === "r") $("o" + e.target.id.slice(1)).textContent = e.target.value; };
+$("fullSave").onclick = () => {
+  const r = FACT.map((_, i) => +$("r" + i).value);
+  S.mocks.unshift({d: TODAY, m: +($("fullRate").dataset.mins || 0), r, n: $("fullNote").value.trim()}); save(); figs(); renderHist();
+  $("fullRate").hidden = true; $("fullNote").value = ""; step = -1; $("fullGo").textContent = "Start the interview"; toast("Mock saved");
+};
+function renderHist() {
+  $("hist").innerHTML = S.mocks.length ? S.mocks.slice(0, 12).map(m => `<li><b>${esc(m.d)}</b> · ${esc(m.m)} min · average ${(m.r.reduce((a, b) => a + b, 0) / 4).toFixed(1)}/5${m.n ? `<br><span class="asof">Next time: ${esc(m.n)}</span>` : ""}</li>`).join("") : `<li class="asof">No full mocks yet. Try one this week.</li>`;
+}
+
+/* ---- mode switch ---- */
+document.querySelectorAll(".seg [data-mode]").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".seg [data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
+  $("m-one").hidden = b.dataset.mode !== "one"; $("m-rf").hidden = b.dataset.mode !== "rf"; $("m-full").hidden = b.dataset.mode !== "full";
+  if (b.dataset.mode === "rf") fillRF(+$("rfSet").value || 0);
+  if (b.dataset.mode === "one") drawDial();
+});
+
+/* ---- PIQ ---- */
+const PF = [["name","Your name","text",""],["home","Hometown (city, state)","text","e.g. Dehradun, Uttarakhand"],["father","Father’s occupation","text","e.g. bank manager"],["mother","Mother’s occupation","text","e.g. teacher"],
+ ["sib","Siblings","text","e.g. younger brother, Class 11"],["school","School","text",""],["p10","10th %","number",""],["p12","12th %","number",""],
+ ["course","Graduation course","text","e.g. B.Sc. Physics"],["college","College","text",""],["pg","Graduation %","number",""],["attempts","Previous SSB/AFSB attempts","number","0"],
+ ["hobbies","Hobbies (comma separated)","text","e.g. sketching, reading"],["sports","Sports (comma separated)","text","e.g. badminton, running"],["ncc","NCC (wing and certificate)","text","e.g. Air Wing, B certificate"],
+ ["resp","Positions of responsibility","text","e.g. class representative"],["ach","Achievements","text","e.g. state-level debate, 2nd"],["branch","Branch you applied for","select",""],["why","Why the IAF, in one line","textarea",""]];
+const BR = ["", "Flying", "Ground Duty (Technical)", "Ground Duty (Non-Technical)"];
+$("piqForm").innerHTML = PF.map(([k, l, t, ph]) => `<div class="${t === "textarea" || k === "hobbies" || k === "sports" || k === "ach" || k === "resp" ? "full" : ""}"><label for="p_${k}">${l}</label>${
+  t === "select" ? `<select id="p_${k}" data-k="${k}">${BR.map(b => `<option${b === "" ? ' value=""' : ""}>${b || "Choose"}</option>`).join("")}</select>` :
+  t === "textarea" ? `<textarea id="p_${k}" data-k="${k}" style="min-height:80px"></textarea>` :
+  `<input id="p_${k}" data-k="${k}" type="${t === "number" ? "number" : "text"}" ${t === "number" ? 'inputmode="decimal" min="0" max="100" step="0.1"' : ""} placeholder="${esc(ph)}">`}</div>`).join("");
+PF.forEach(([k]) => { const el = $("p_" + k); if (S.piq[k] != null) el.value = S.piq[k]; });
+$("piqForm").addEventListener("input", e => { const k = e.target.dataset.k; if (!k) return; S.piq[k] = e.target.value.trim(); save(); renderPIQQs(); });
+function piqQuestions() {
+  const p = S.piq, Q = [], list = s => (s || "").split(",").map(x => x.trim()).filter(Boolean);
+  if (p.home) { Q.push(`You’re from ${p.home}. What is it famous for? Name three of its problems and how you would solve them.`); Q.push(`Which is the nearest Air Force station to ${p.home}?`); }
+  if (p.father) Q.push(`Your father is a ${p.father}. What exactly does his work involve? What have you learnt from him?`);
+  if (p.mother) Q.push(`Your mother is a ${p.mother}. What does her day look like, and how do you help her?`);
+  if (p.sib) Q.push(`Tell me about your siblings (${p.sib}). What do they do and how do you get along?`);
+  const a = parseFloat(p.p10), b = parseFloat(p.p12);
+  if (!isNaN(a) && !isNaN(b)) Q.push(Math.abs(a - b) >= 5 ? `Your marks went from ${a}% in 10th to ${b}% in 12th. What happened?` : `Your 10th (${a}%) and 12th (${b}%) are consistent. How did you keep that up?`);
+  if (p.school) Q.push(`Tell me about ${p.school}: your best teacher, your friends there, what you did apart from studies.`);
+  if (p.course) Q.push(`Why did you choose ${p.course}? Explain one important concept from it in simple words.`);
+  if (p.pg) Q.push(`You scored ${p.pg}% in graduation. Are you satisfied? What would you do differently?`);
+  list(p.hobbies).slice(0, 3).forEach(h => Q.push(`You’ve written ${h} as a hobby. When did you last do it, and what have you achieved in it?`));
+  list(p.sports).slice(0, 2).forEach(s => Q.push(`You play ${s}. At what level? Explain its rules and your position in the team.`));
+  if (p.ncc) Q.push(`Tell me about your NCC (${p.ncc}). What did you learn at camp? Any difficult moment?`);
+  if (p.resp) Q.push(`You were ${p.resp}. What exactly did you do, and what was the toughest part?`);
+  if (p.ach) Q.push(`Tell me about ${p.ach}. How did you prepare, and what did you learn?`);
+  const n = parseInt(p.attempts, 10);
+  if (!isNaN(n)) Q.push(n > 0 ? `This is attempt number ${n + 1}. What went wrong earlier, and what have you changed?` : `This is your first board. How have you prepared?`);
+  if (p.branch) { Q.push(`Why ${p.branch}? Would you accept another branch if offered?`); if (/Flying/.test(p.branch)) Q.push(`What do you know about CPSS? How are you preparing for it?`); }
+  if (p.why) Q.push(`You wrote: “${p.why}”. Tell me the moment you decided.`);
+  return Q;
+}
+function renderPIQQs() {
+  const Q = piqQuestions();
+  $("piqQs").innerHTML = Q.length ? Q.map(q => `<li>${esc(q)}</li>`).join("") + `<li>Every answer must match what you wrote. The officer checks for consistency.</li>` :
+    `<li>Start filling your PIQ on the left. Questions appear here as you type.</li>`;
+}
+$("piqRF").onclick = () => { if (!piqRapid()) return toast("Fill at least four PIQ fields first"); location.hash = "mock"; document.querySelector('[data-mode="rf"]').click(); fillRF(0); };
+
+/* ---- question bank ---- */
+$("bc").innerHTML = `<option value="">All topics</option>` + CATS.map(([c, n]) => `<option value="${c}">${esc(n)}</option>`).join("");
+const SL = ["Not tried", "Practised", "Confident"];
+function renderBank() {
+  const q = $("bq").value.trim().toLowerCase(), c = $("bc").value, s = $("bs").value, e = $("be").value;
+  const rows = ALL.filter(x => (!c || x.cat === c) && (s === "" || String(S.status[x.id] || 0) === s) && (!e || x.ex) && (!q || (x.q + " " + x.tip + " " + x.ex).toLowerCase().includes(q)));
+  $("qlist").innerHTML = rows.map(x => { const v = S.status[x.id] || 0; return `<li data-id="${x.id}"><div class="qrow"><button class="qt" aria-expanded="false">${esc(x.q)}${x.ex ? ` <span class="chip saf" style="font-size:12px;vertical-align:2px">Example</span>` : ""}</button>
+    <div class="st" role="group" aria-label="Status">${SL.map((l, i) => `<button data-v="${i}" class="${v === i ? "on" + i : ""}">${l}</button>`).join("")}</div></div>
+    <div class="qmore" hidden><div class="tags"><span class="chip saf">${esc(x.catName)}</span>${tagHTML(x.tags)}</div><p style="margin:0">${esc(x.tip)}</p>${x.cat === "pyq" ? `<p class="exnote" style="margin:0">Reported by candidates (paraphrased).</p>` : ""}${exHTML(x)}
+    <label for="n_${x.id}" style="margin-top:4px">My notes</label><textarea id="n_${x.id}" data-n="${x.id}" placeholder="Your points, examples, facts to remember">${esc(S.notes[x.id] || "")}</textarea>
+    <div class="row"><button class="btn" data-say="${x.id}">Hear it</button><button class="btn" data-try="${x.id}">Practise with the timer</button></div></div></li>`; }).join("") || `<li class="asof">No questions match.</li>`;
+  bankStats(rows.length);
+}
+function bankStats(shown) {
+  const st = ALL.map(x => S.status[x.id] || 0), p = st.filter(v => v === 1).length, c = st.filter(v => v === 2).length, n = ALL.length, ne = ALL.filter(x => x.ex).length;
+  $("bankCount").textContent = `${shown} of ${n} questions shown · ${ne} with example answers`;
+  $("bankLegend").textContent = `${c} confident · ${p} practised · ${n - p - c} not tried`;
+  $("bankMeter").innerHTML = `<i style="width:${c / n * 100}%;background:var(--grn)"></i><i style="width:${p / n * 100}%;background:var(--saf)"></i>`;
+}
+["bq", "bc", "bs", "be"].forEach(id => $(id).addEventListener("input", renderBank));
+$("qlist").addEventListener("click", e => {
+  const li = e.target.closest("li[data-id]"); if (!li) return; const id = li.dataset.id;
+  if (e.target.closest(".qt")) { const m = li.querySelector(".qmore"); m.hidden = !m.hidden; e.target.closest(".qt").setAttribute("aria-expanded", !m.hidden); }
+  const sb = e.target.closest(".st button"); if (sb) { S.status[id] = +sb.dataset.v; save(); figs(); li.querySelectorAll(".st button").forEach((b, i) => b.className = i === +sb.dataset.v ? "on" + i : ""); bankStats(document.querySelectorAll("#qlist>li[data-id]").length); }
+  if (e.target.dataset.say) say(byId[e.target.dataset.say].q);
+  if (e.target.dataset.try) tryQ(e.target.dataset.try);
+});
+$("qlist").addEventListener("input", e => { const id = e.target.dataset.n; if (!id) return; S.notes[id] = e.target.value; if (e.target.value.trim() && !S.status[id]) { S.status[id] = 1; } save(); });
+$("copyAll").onclick = () => {
+  const p = S.piq; let t = "MY AFSB PREPARATION NOTES\n\nPIQ\n" + PF.filter(([k]) => p[k]).map(([k, l]) => `${l}: ${p[k]}`).join("\n") + "\n\n";
+  ALL.filter(x => (S.notes[x.id] || "").trim()).forEach(x => t += `Q: ${x.q}\n${S.notes[x.id].trim()}\n\n`);
+  const olqs = OLQF.filter(([, k]) => (S.notes["olq_" + k] || "").trim()); if (olqs.length) t += "MY OLQ EXAMPLES\n" + olqs.map(([, k, n]) => `${n}: ${S.notes["olq_" + k].trim()}`).join("\n") + "\n\n";
+  if (S.mocks.length) t += "MOCKS\n" + S.mocks.map(m => `${m.d}: ${m.m} min, ratings ${m.r.join("/")}${m.n ? ", next time: " + m.n : ""}`).join("\n");
+  navigator.clipboard.writeText(t).then(() => toast("Copied. Paste it into notes or WhatsApp to keep a backup"), () => toast("Copy isn’t allowed here"));
+};
+
+/* ---- IAF quiz ---- */
+runQuiz($("quiz"), () => shuffle(QUIZ).slice(0, 10), "Quick quiz");
+
+/* ---- OLQ, dos, days, checklist ---- */
+$("olqBox").innerHTML = OLQS.map(([f, items], i) => `<h3>Factor ${i + 1}: ${esc(f)}</h3><div class="olqs">${items.map(([k, n, d, h]) => `<div class="panel"><b>${esc(n)}</b><p>${esc(d)}</p><p class="how">In the interview: ${esc(h)}</p></div>`).join("")}</div>`).join("");
+$("dos").innerHTML = DOS.map(([t, y]) => `<li class="${y ? "y" : "n"}">${y ? "" : "Don’t "}${esc(y ? t : t.charAt(0).toLowerCase() + t.slice(1))}</li>`).join("");
+$("days").innerHTML = DAYS.map(([d, t]) => `<li><b>${esc(d)}</b><span>${esc(t)}</span></li>`).join("");
+$("checks").innerHTML = CHECK.map((c, i) => `<label><input type="checkbox" data-c="${i}" ${S.check[i] ? "checked" : ""}> ${esc(c)}</label>`).join("");
+$("checks").onchange = e => { const i = e.target.dataset.c; if (i == null) return; S.check[i] = e.target.checked; save(); };
+
+/* ---- start ---- */
+fillNewsFilters(); renderDaily(); renderRoutine(); figs(); pickOne(); renderHist(); renderPIQQs(); route();
+if (window.speechSynthesis) speechSynthesis.onvoiceschanged = () => {};
+}
+</script>
+</body>
+</html>
